@@ -5,6 +5,7 @@ import { ProjectDetailPage } from './pages/project-detail/project-detail';
 import { SkillsPage } from './pages/skills/skills';
 import { AboutPage } from './pages/about/about';
 import { ExperiencePage } from './pages/experience/experience';
+import { ContactPage } from './pages/contact/contact';
 
 export const routes: Routes = [
   { path: '', component: HomePage },
@@ -13,5 +14,6 @@ export const routes: Routes = [
   { path: 'skills', component: SkillsPage },
   { path: 'about', component: AboutPage },
   { path: 'experience', component: ExperiencePage },
+  { path: 'contact', component: ContactPage },
   { path: '**', redirectTo: '' },
 ];

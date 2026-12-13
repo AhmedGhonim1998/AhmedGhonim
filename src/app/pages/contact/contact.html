@@ -1,0 +1,20 @@
+<div class="bg-surface text-on-surface font-body min-h-[1024px] antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <app-navbar activePage="contact" />
+
+  <main id="contact-main" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
+
+      <app-contact-header-section />
+
+      <!-- Main 2-Column Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <app-contact-channels-section class="lg:col-span-5" />
+        <app-contact-form-section class="lg:col-span-7" />
+      </div>
+
+    </div>
+  </main>
+
+  <app-footer />
+</div>

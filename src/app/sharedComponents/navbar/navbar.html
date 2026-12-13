@@ -23,7 +23,8 @@
       <a routerLink="/experience" data-nav-link="experience" [class]="activePage() === 'experience' ? 'nav-link font-body text-label-lg text-primary transition-colors duration-state-change' : 'nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change'">Experience</a>
       <a routerLink="/projects" data-nav-link="projects" [class]="activePage() === 'projects' ? 'nav-link font-body text-label-lg text-primary transition-colors duration-state-change' : 'nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change'">Projects</a>
       <a routerLink="/skills" data-nav-link="skills" [class]="activePage() === 'skills' ? 'nav-link font-body text-label-lg text-primary transition-colors duration-state-change' : 'nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change'">Skills</a>
-      <a [attr.href]="activePage() === 'home' ? '#contact' : '/#contact'" data-nav-link="contact" class="nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+<!--<a routerLink="/contact" data-nav-link="contact" [class]="activePage() === 'contact' ? 'nav-link font-body text-label-lg text-primary transition-colors duration-state-change' : 'nav-link font-body text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change'">Contact</a>
+ -->    
     </nav>
 
     <div class="flex items-center gap-3">
@@ -37,7 +38,7 @@
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">{{ isLightTheme() ? 'dark_mode' : 'light_mode' }}</span>
       </button>
 
-      <a [attr.href]="activePage() === 'home' ? '#contact' : '/#contact'" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+      <a routerLink="/contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
         <span data-design-text-token="label-lg" class="font-body text-label-lg">Let's Talk</span>
       </a>
 
@@ -62,8 +63,9 @@
       <a routerLink="/experience" [class]="activePage() === 'experience' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">Experience</a>
       <a routerLink="/projects" [class]="activePage() === 'projects' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">Projects</a>
       <a routerLink="/skills" [class]="activePage() === 'skills' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">Skills</a>
-      <a [attr.href]="activePage() === 'home' ? '#contact' : '/#contact'" class="mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary" (click)="closeMobileMenu()">Contact</a>
-      <a [attr.href]="activePage() === 'home' ? '#contact' : '/#contact'" class="mobile-nav-link mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg" (click)="closeMobileMenu()">Let's Talk</a>
+      <!--<a routerLink="/contact" [class]="activePage() === 'contact' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">Contact</a>
+ -->
+      <a routerLink="/contact" class="mobile-nav-link mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg" (click)="closeMobileMenu()">Let's Talk</a>
     </nav>
   </div>
 </header>

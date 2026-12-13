@@ -1,0 +1,48 @@
+:host {
+  display: block;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Complementary Light Mode Overrides */
+html.theme-light body {
+  background-color: #F5F6F2 !important;
+  color: #17242A !important;
+}
+
+html.theme-light #site-header {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #D9E2DE !important;
+}
+
+html.theme-light .bg-surface { background-color: #F5F6F2 !important; }
+html.theme-light .bg-surface-dim { background-color: #FFFFFF !important; }
+html.theme-light .bg-surface-container-lowest { background-color: #FFFFFF !important; }
+html.theme-light .bg-surface-container-low { background-color: #EAEFED !important; }
+html.theme-light .bg-surface-container { background-color: #EAEFED !important; }
+html.theme-light .bg-surface-container-high { background-color: #DFEAE6 !important; }
+html.theme-light .text-on-surface { color: #17242A !important; }
+html.theme-light .text-on-surface-variant { color: #58666B !important; }
+html.theme-light .text-outline { color: #58666B !important; }
+html.theme-light .text-primary { color: #168F80 !important; }
+html.theme-light .stroke-on-surface { stroke: #17242A !important; }
+html.theme-light .stroke-primary { stroke: #168F80 !important; }
+html.theme-light .bg-primary-container { background-color: #168F80 !important; color: #FFFFFF !important; }
+html.theme-light .text-on-primary-container { color: #FFFFFF !important; }
+html.theme-light .bg-secondary-container { background-color: #D9EDE8 !important; color: #168F80 !important; }
+html.theme-light .border-outline-variant { border-color: #D9E2DE !important; }
+html.theme-light .border-primary { border-color: #168F80 !important; }
+html.theme-light .bg-success-container { background-color: #DCF3E7 !important; color: #11623D !important; }
+html.theme-light .text-on-success-container { color: #11623D !important; }
+html.theme-light .text-success { color: #11623D !important; }
+html.theme-light .text-warning { color: #7C5816 !important; }

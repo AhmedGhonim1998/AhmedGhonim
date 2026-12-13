@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   styleUrl: './navbar.css',
 })
 export class Navbar implements OnInit {
-  readonly activePage = input<'home' | 'projects' | 'skills' | 'about' | 'experience'>('home');
+  readonly activePage = input<'home' | 'projects' | 'skills' | 'about' | 'experience' | 'contact'>('home');
   private readonly document = inject(DOCUMENT);
 
   readonly mobileMenuOpen = signal(false);

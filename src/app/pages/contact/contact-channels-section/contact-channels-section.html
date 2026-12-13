@@ -1,0 +1,38 @@
+<!-- Left Column: Direct Channels & Conversation Topics -->
+<div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-4">
+    <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">Direct Channels</span>
+
+    @for (channel of channels; track channel.title) {
+      <a
+        [href]="channel.href"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="p-5 rounded-md bg-surface-container-low border border-outline-variant hover:border-primary flex items-center justify-between gap-4 transition-colors duration-state-change">
+        <div class="flex items-center gap-3.5">
+          <span [class]="channel.iconWrapClass">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">{{ channel.icon }}</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">{{ channel.title }}</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">{{ channel.subtitle }}</span>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-primary text-[18px] shrink-0" aria-hidden="true">open_in_new</span>
+      </a>
+    }
+  </div>
+
+  <!-- Areas of Discussion -->
+  <div class="p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Areas of Conversation</span>
+    <ul class="flex flex-col gap-3">
+      @for (area of areas; track area) {
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">{{ area }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</div>
