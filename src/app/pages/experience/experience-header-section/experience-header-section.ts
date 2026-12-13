@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LanguageService } from '../../../i18n/language.service';
 
 @Component({
   selector: 'app-experience-header-section',
@@ -7,4 +8,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './experience-header-section.html',
   styleUrl: './experience-header-section.css',
 })
-export class ExperienceHeaderSection {}
+export class ExperienceHeaderSection {
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
+}

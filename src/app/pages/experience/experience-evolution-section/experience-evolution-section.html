@@ -3,16 +3,15 @@
   <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div class="flex flex-col gap-1.5">
-        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Professional Evolution</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Professional Evolution') }}</span>
         <h2 id="evolution-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
-          Four Stages of Technical Growth
+          {{ t('Four Stages of Technical Growth') }}
         </h2>
       </div>
-      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">INDEPENDENT ORGANIZATIONS · CONTINUOUS PROGRESSION</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">{{ t('INDEPENDENT ORGANIZATIONS · CONTINUOUS PROGRESSION') }}</span>
     </div>
 
     <div class="relative">
-      <!-- Desktop Horizontal Animated Track -->
       <div class="hidden lg:block absolute left-8 right-8 top-6 h-0.5 bg-outline-variant" aria-hidden="true"></div>
       <div
         id="evolution-track-x"
@@ -21,7 +20,7 @@
         aria-hidden="true"></div>
 
       <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 relative">
-        @for (milestone of milestones; track milestone.index) {
+        @for (milestone of milestones(); track milestone.index) {
           <div class="reveal-on-scroll flex lg:flex-col gap-4">
             <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0 z-10" [class]="milestone.circleClass">
               @if (milestone.icon) {

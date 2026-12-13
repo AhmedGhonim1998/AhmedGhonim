@@ -2,23 +2,22 @@
 <section aria-labelledby="earlier-it-heading" class="py-16 lg:py-20 bg-surface-dim border-b border-outline-variant">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
     <div class="flex flex-col gap-3 max-w-3xl">
-      <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">Foundational Background · 2021 — 2023</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">{{ t('Foundational Background — 2021 — 2023') }}</span>
       <h2 id="earlier-it-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
-        Earlier IT Experience
+        {{ t('Earlier IT Experience') }}
       </h2>
       <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
-        Before specializing in software engineering, I built a strong foundation in IT infrastructure, systems administration, and enterprise technology operations.
+        {{ t('Before specializing in software engineering, I built a strong foundation in IT infrastructure, systems administration, and enterprise technology operations.') }}
       </p>
       <div class="flex flex-wrap gap-2 pt-1">
-        @for (tag of tags; track tag) {
+        @for (tag of tags(); track $index) {
           <span class="px-2.5 py-1 rounded-sm bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">{{ tag }}</span>
         }
       </div>
     </div>
 
-    <!-- Compact 2-Column Secondary Layout -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-      @for (position of positions; track position.title) {
+      @for (position of positions(); track $index) {
         <article class="reveal-on-scroll p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4 h-full">
           <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-outline-variant">
             <div>
@@ -31,7 +30,7 @@
             {{ position.summary }}
           </p>
           <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-variant">
-            @for (bullet of position.bullets; track bullet) {
+            @for (bullet of position.bullets; track $index) {
               <li class="flex items-start gap-2"><span class="text-primary mt-0.5">•</span><span>{{ bullet }}</span></li>
             }
           </ul>

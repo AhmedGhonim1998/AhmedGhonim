@@ -1,4 +1,4 @@
-<div class="bg-surface text-on-surface font-body min-h-[1024px] antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="bg-surface text-on-surface font-body min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-screen===min-h-screen">
 
   <app-navbar activePage="projects" />
 
@@ -9,13 +9,13 @@
       <div class="flex flex-col gap-6 pb-8 border-b border-outline-variant">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <a routerLink="/projects" class="inline-flex items-center gap-2 font-label text-label-md text-primary hover:text-on-surface transition-colors">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
-            <span>All 10 Case Studies</span>
+            <span class="material-symbols-outlined text-[16px] rtl-flip" aria-hidden="true">arrow_back</span>
+            <span>{{ t('All 10 Case Studies') }}</span>
           </a>
-          <span data-design-text-token="label-md" class="font-label text-label-md text-outline">Interactive Case Study Sample · Select 01–10</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-outline">{{ t('Interactive Case Study Sample · Select 01–10') }}</span>
         </div>
 
-        <app-project-selector [projects]="tabs" [activeId]="currentId()" />
+        <app-project-selector [projects]="tabs()" [activeId]="currentId()" />
       </div>
 
       <!-- Case Study Page Body -->

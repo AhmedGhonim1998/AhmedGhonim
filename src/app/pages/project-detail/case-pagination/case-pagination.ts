@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProjectSummary } from '../case-study-detail.data';
+import { LanguageService } from '../../../i18n/language.service';
 
 @Component({
   selector: 'app-case-pagination',
@@ -9,6 +10,8 @@ import { ProjectSummary } from '../case-study-detail.data';
   styleUrl: './case-pagination.css',
 })
 export class CasePagination {
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
   readonly prev = input.required<ProjectSummary>();
   readonly next = input.required<ProjectSummary>();
 }

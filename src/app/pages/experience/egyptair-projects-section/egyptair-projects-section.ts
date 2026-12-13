@@ -1,9 +1,10 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import {
   EGYPTAIR_PROJECTS,
   EXPERIENCE_FILTERS,
   ExperienceFilter,
 } from '../experience.data';
+import { LanguageService } from '../../../i18n/language.service';
 
 @Component({
   selector: 'app-egyptair-projects-section',
@@ -11,11 +12,14 @@ import {
   styleUrl: './egyptair-projects-section.css',
 })
 export class EgyptairProjectsSection {
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
+
   readonly activeFilter = input<ExperienceFilter>('all');
   readonly filterChange = output<ExperienceFilter>();
 
-  readonly filters = EXPERIENCE_FILTERS;
-  readonly projects = EGYPTAIR_PROJECTS;
+  readonly filters = computed(() => this.i18n.localizeAll(EXPERIENCE_FILTERS));
+  readonly projects = computed(() => this.i18n.localizeAll(EGYPTAIR_PROJECTS));
 
   isVisible(filter: Exclude<ExperienceFilter, 'all'>): boolean {
     const active = this.activeFilter();

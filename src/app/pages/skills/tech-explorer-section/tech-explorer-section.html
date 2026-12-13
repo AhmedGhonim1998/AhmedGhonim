@@ -5,19 +5,19 @@
   class="p-6 lg:p-8 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-6">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-5">
     <div class="flex flex-col gap-1.5">
-      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">03 · Proof in Production</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('03 — Proof in Production') }}</span>
       <h2 id="explorer-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
-        Inspect Where Each Technology Was Applied
+        {{ t('Inspect Where Each Technology Was Applied') }}
       </h2>
     </div>
     <a routerLink="/projects" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-on-surface transition-colors">
-      <span>View All 10 Case Studies</span>
-      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+      <span>{{ t('View All 10 Case Studies') }}</span>
+      <span class="material-symbols-outlined text-[16px] rtl-flip" aria-hidden="true">arrow_forward</span>
     </a>
   </div>
 
-  <div class="flex flex-wrap gap-2" role="tablist" aria-label="Select technology to inspect related projects">
-    @for (tab of tabs; track tab.key) {
+  <div class="flex flex-wrap gap-2" role="tablist" [attr.aria-label]="t('Select technology to inspect related projects')">
+    @for (tab of tabs(); track tab.key) {
       <button
         type="button"
         role="tab"
@@ -36,11 +36,11 @@
       <article class="p-5 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-4">
         <div class="flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-label text-label-sm text-primary">PROJECT {{ project.id }}</span>
+            <span class="font-label text-label-sm text-primary">{{ t('PROJECT') }} {{ project.id }}</span>
             <a
               [routerLink]="['/projects', +project.id]"
               class="font-label text-label-sm text-outline hover:text-primary transition-colors">
-              Open Project &rarr;
+              {{ t('Open Project') }} <span class="rtl-flip inline-block">→</span>
             </a>
           </div>
           <h3 class="font-headline text-headline-sm text-on-surface">{{ project.name }}</h3>

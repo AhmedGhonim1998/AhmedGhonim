@@ -1,4 +1,126 @@
+html, body { overflow-x: clip; }
+img, svg, video, canvas { max-width: 100%; }
 /* You can add global styles to this file, and also import other style files */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Arabic typography                                                   */
+/* ------------------------------------------------------------------ */
+
+html[dir='rtl'] body,
+html[dir='rtl'] .font-body,
+html[dir='rtl'] .font-title,
+html[dir='rtl'] .font-label,
+html[dir='rtl'] input,
+html[dir='rtl'] textarea,
+html[dir='rtl'] button,
+html[dir='rtl'] select {
+  font-family: 'Cairo', 'Inter', sans-serif !important;
+}
+
+html[dir='rtl'] .font-display,
+html[dir='rtl'] .font-headline {
+  font-family: 'Cairo', 'Space Grotesk', sans-serif !important;
+  font-weight: 700;
+}
+
+/* Arabic script must not be letter-spaced or uppercased (it breaks joining). */
+html[dir='rtl'] * {
+  letter-spacing: 0 !important;
+}
+
+html[dir='rtl'] .uppercase {
+  text-transform: none !important;
+}
+
+html[dir='rtl'] .text-display-lg { line-height: 1.3 !important; }
+html[dir='rtl'] .text-display-lg-mobile { line-height: 1.35 !important; }
+html[dir='rtl'] .text-display-md { line-height: 1.35 !important; }
+html[dir='rtl'] .text-display-md-mobile { line-height: 1.4 !important; }
+html[dir='rtl'] .text-headline-lg { line-height: 1.45 !important; }
+html[dir='rtl'] .text-headline-md { line-height: 1.5 !important; }
+html[dir='rtl'] .text-headline-sm { line-height: 1.5 !important; }
+html[dir='rtl'] .text-title-lg { line-height: 1.55 !important; }
+html[dir='rtl'] .text-title-md { line-height: 1.55 !important; }
+html[dir='rtl'] .text-body-lg { line-height: 1.85 !important; }
+html[dir='rtl'] .text-body-md { line-height: 1.85 !important; }
+html[dir='rtl'] .text-body-sm { line-height: 1.75 !important; }
+html[dir='rtl'] .text-label-lg { line-height: 1.6 !important; }
+html[dir='rtl'] .text-label-md { line-height: 1.6 !important; }
+html[dir='rtl'] .text-label-sm { line-height: 1.6 !important; }
+
+html[dir='rtl'] .tracking-wider,
+html[dir='rtl'] .tracking-wide,
+html[dir='rtl'] .tracking-widest {
+  letter-spacing: 0 !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* RTL layout corrections for the few physical utilities in use        */
+/* ------------------------------------------------------------------ */
+
+html[dir='rtl'] .material-symbols-outlined {
+  direction: ltr;
+}
+
+html[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .pl-8 {
+  padding-left: 0 !important;
+  padding-right: 2rem !important;
+}
+
+html[dir='rtl'] .pl-12 {
+  padding-left: 0 !important;
+  padding-right: 3rem !important;
+}
+
+@media (min-width: 1024px) {
+  html[dir='rtl'] .lg\:pl-12 {
+    padding-left: 0 !important;
+    padding-right: 3rem !important;
+  }
+}
+
+html[dir='rtl'] .left-3 {
+  left: auto !important;
+  right: 0.75rem !important;
+}
+
+html[dir='rtl'] .left-4 {
+  left: auto !important;
+  right: 1rem !important;
+}
+
+html[dir='rtl'] .left-8 {
+  left: auto !important;
+  right: 2rem !important;
+}
+
+html[dir='rtl'] .-left-8 {
+  left: auto !important;
+  right: -2rem !important;
+}
+
+@media (min-width: 1024px) {
+  html[dir='rtl'] .lg\:-left-12 {
+    left: auto !important;
+    right: -3rem !important;
+  }
+}
+
+html[dir='rtl'] .mr-2 {
+  margin-right: 0 !important;
+  margin-left: 0.5rem !important;
+}
+
+/* Keep Latin identifiers, emails and numbers readable inside Arabic text. */
+html[dir='rtl'] .force-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}

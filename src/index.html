@@ -1,11 +1,27 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <title>Ahmed Ashraf — Full Stack Software Engineer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/x-icon" href="images/AhmedAshraf.jpg">
+
+  <!-- Apply the saved/detected language before first paint to avoid an RTL flash. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('aa-portfolio-lang');
+        var language = (saved === 'ar' || saved === 'en')
+          ? saved
+          : ((navigator.language || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en');
+        var root = document.documentElement;
+        root.lang = language;
+        root.dir = language === 'ar' ? 'rtl' : 'ltr';
+        root.classList.add('lang-' + language);
+      } catch (error) { /* Language still works at runtime. */ }
+    })();
+  </script>
 
   <!-- Tailwind CDN + design tokens -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -68,6 +84,7 @@ globalThis.tailwind.config = {
         'title': ['"Inter"', 'sans-serif'],
         'body': ['"Inter"', 'sans-serif'],
         'label': ['"JetBrains Mono"', 'sans-serif'],
+        'arabic': ['"Cairo"', '"Inter"', 'sans-serif'],
       },
       fontSize: {
         'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
@@ -97,7 +114,7 @@ globalThis.tailwind.config = {
   },
 };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
 </head>
 <body>

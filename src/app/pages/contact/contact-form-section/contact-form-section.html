@@ -1,9 +1,9 @@
 <!-- Right Column: Interactive Message Composer -->
 <section aria-labelledby="form-heading" class="p-6 lg:p-8 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-6">
   <div class="flex flex-col gap-1.5 border-b border-outline-variant pb-4">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Inquiry Composer</span>
+    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Inquiry Composer') }}</span>
     <h2 id="form-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
-      Start a Conversation
+      {{ t('Start a Conversation') }}
     </h2>
   </div>
 
@@ -12,26 +12,26 @@
     <div class="p-6 rounded-md bg-surface-container-lowest border border-success flex flex-col gap-4" role="status">
       <div class="flex items-center gap-2.5 text-success">
         <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
-        <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">Message Sent</h3>
+        <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">{{ t('Message Sent') }}</h3>
       </div>
       <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
-        Thanks for reaching out. Your inquiry about <strong class="text-on-surface">{{ selectedTopic() }}</strong> has been delivered — I'll reply as soon as I can.
+        {{ t('Thanks for reaching out. Your inquiry about') }} <strong class="text-on-surface">{{ selectedTopicLabel() }}</strong> {{ t("has been delivered — I'll reply as soon as I can.") }}
       </p>
       <div class="flex flex-wrap items-center gap-3 pt-1">
         <a href="https://www.linkedin.com/in/ahmed-ashraf-837a88209/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-label-lg transition-colors">
-          <span>Message on LinkedIn</span>
+          <span>{{ t('Message on LinkedIn') }}</span>
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
         </a>
         <button type="button" (click)="reset()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-surface-container text-on-surface border border-outline-variant hover:border-primary font-body text-label-lg transition-colors">
-          <span>Send Another Message</span>
+          <span>{{ t('Send Another Message') }}</span>
         </button>
       </div>
     </div>
   } @else {
     <!-- Topic Chips -->
     <div class="flex flex-col gap-2.5">
-      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">Topic</span>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Select inquiry topic">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">{{ t('Topic') }}</span>
+      <div class="flex flex-wrap gap-2" role="group" [attr.aria-label]="t('Select inquiry topic')">
         @for (topic of topics; track topic) {
           <button
             type="button"
@@ -40,7 +40,7 @@
             [class]="selectedTopic() === topic
               ? 'topic-chip px-3.5 py-1.5 rounded-full bg-secondary-container text-primary border border-primary font-label text-label-md transition-colors'
               : 'topic-chip px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors'">
-            {{ topic }}
+            {{ t(topic) }}
           </button>
         }
       </div>
@@ -49,44 +49,44 @@
     <form id="inquiry-form" class="flex flex-col gap-5" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="flex flex-col gap-1.5">
-          <label for="contact-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Your Name *</label>
-          <input id="contact-name" name="name" type="text" required formControlName="name" placeholder="e.g., Sarah Jenkins" class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+          <label for="contact-name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">{{ t('Your Name *') }}</label>
+          <input id="contact-name" name="name" type="text" required formControlName="name" [attr.placeholder]="t('e.g., Sarah Jenkins')" class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
         </div>
         <div class="flex flex-col gap-1.5">
-          <label for="contact-org" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Company / Team</label>
-          <input id="contact-org" name="organization" type="text" formControlName="organization" placeholder="Optional" class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+          <label for="contact-org" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">{{ t('Company / Team') }}</label>
+          <input id="contact-org" name="organization" type="text" formControlName="organization" [attr.placeholder]="t('Optional')" class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
         </div>
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <label for="contact-reply" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work Email or LinkedIn URL *</label>
-        <input id="contact-reply" name="replyTo" type="text" required formControlName="replyTo" placeholder="name@company.com or linkedin.com/in/..." class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
+        <label for="contact-reply" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">{{ t('Work Email or LinkedIn URL *') }}</label>
+        <input id="contact-reply" name="replyTo" type="text" required formControlName="replyTo" [attr.placeholder]="t('name@company.com or linkedin.com/in/...')" class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md">
       </div>
 
       <div class="flex flex-col gap-1.5">
-        <label for="contact-message" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Message *</label>
-        <textarea id="contact-message" name="message" rows="4" required formControlName="message" placeholder="Share a brief overview of the role, project, or technical challenge..." class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md"></textarea>
+        <label for="contact-message" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">{{ t('Message *') }}</label>
+        <textarea id="contact-message" name="message" rows="4" required formControlName="message" [attr.placeholder]="t('Share a brief overview of the role, project, or technical challenge...')" class="w-full px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary font-body text-body-md"></textarea>
       </div>
 
       @if (showValidationError() && form.invalid) {
         <p id="form-error" class="font-body text-body-sm text-warning" role="alert">
-          Please fill in your name, contact details, and message before sending.
+          {{ t('Please fill in your name, contact details, and message before sending.') }}
         </p>
       }
 
       @if (submitState() === 'error') {
         <p class="font-body text-body-sm text-warning" role="alert">
-          Something went wrong while sending your message. Please try again, or email me directly at
+          {{ t('Something went wrong while sending your message. Please try again, or email me directly at') }}
           <a [href]="'mailto:' + contactEmail" class="text-primary underline underline-offset-2">{{ contactEmail }}</a>.
         </p>
       }
 
       <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
         <span data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
-          Selected topic: <strong class="text-primary font-medium">{{ selectedTopic() }}</strong>
+          {{ t('Selected topic:') }} <strong class="text-primary font-medium">{{ selectedTopicLabel() }}</strong>
         </span>
         <button type="submit" [disabled]="submitState() === 'sending'" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-label-lg transition-colors duration-state-change disabled:opacity-60 disabled:cursor-not-allowed">
-          <span>{{ submitState() === 'sending' ? 'Sending…' : 'Send Message' }}</span>
+          <span>{{ submitState() === 'sending' ? t('Sending…') : t('Send Message') }}</span>
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">{{ submitState() === 'sending' ? 'hourglass_top' : 'send' }}</span>
         </button>
       </div>

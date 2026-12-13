@@ -1,25 +1,24 @@
 <!-- Page Header -->
 <div class="flex flex-col gap-6 pb-10 mb-10 border-b border-outline-variant">
   <a routerLink="/" class="w-fit inline-flex items-center gap-2 font-label text-label-md text-primary hover:text-on-surface transition-colors">
-    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
-    <span>Back to Portfolio Overview</span>
+    <span class="material-symbols-outlined text-[16px] rtl-flip" aria-hidden="true">arrow_back</span>
+    <span>{{ t('Back to Portfolio Overview') }}</span>
   </a>
 
   <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
     <div class="flex flex-col gap-3 max-w-3xl">
-      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Complete Case Study Archive</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Complete Case Study Archive') }}</span>
       <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-surface text-balance">
-        Enterprise Initiatives &amp; Technical Contributions (01–10)
+        {{ t('Enterprise Initiatives & Technical Contributions (01–10)') }}
       </h1>
       <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
-        Every project clearly distinguishes sole ownership from collaborative team contributions, current lifecycle status, and verified outcomes—illustrated with conceptual workflows rather than internal screenshots.
+        {{ t('Every project clearly distinguishes sole ownership from collaborative team contributions, current lifecycle status, and verified outcomes—illustrated with conceptual workflows rather than internal screenshots.') }}
       </p>
     </div>
   </div>
 
-  <!-- Status Filter Chips -->
-  <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter all 10 projects by status">
-    @for (filter of filters; track filter.value) {
+  <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="t('Filter all 10 projects by status')">
+    @for (filter of filters(); track filter.value) {
       <button
         type="button"
         [attr.aria-pressed]="activeFilter() === filter.value"

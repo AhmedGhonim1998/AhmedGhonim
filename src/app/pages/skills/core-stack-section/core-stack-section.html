@@ -4,14 +4,14 @@
   class="flex flex-col gap-8"
   [class.hidden]="activeFilter() === 'architecture'">
   <div class="flex flex-col gap-2">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">01 · Core Stack</span>
+    <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">{{ t('01 — Core Stack') }}</span>
     <h2 id="stack-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
-      Languages, Frameworks &amp; Data Stores
+      {{ t('Languages, Frameworks & Data Stores') }}
     </h2>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-    @for (card of cards; track card.domain) {
+    @for (card of cards(); track card.domain) {
       <article
         [attr.data-skill-domain]="card.domain"
         [class.hidden]="!isCardVisible(card.domain)"
@@ -28,13 +28,13 @@
           <div class="flex flex-col gap-3">
             @for (entry of card.entries; track entry.name) {
               <div
-                [class]="entry.tier === 'Primary'
+                [class]="$any(entry.tier) === 'Primary' || $any(entry.tier) === 'أساسي'
                   ? 'p-4 rounded bg-surface-container-lowest border border-primary/50 flex flex-col gap-1.5'
                   : 'p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2.5'">
                 <div class="flex items-center justify-between gap-2">
                   <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">{{ entry.name }}</span>
                   <span
-                    [class]="entry.tier === 'Primary'
+                    [class]="$any(entry.tier) === 'Primary' || $any(entry.tier) === 'أساسي'
                       ? 'px-2 py-0.5 rounded-full bg-secondary-container text-primary font-label text-label-sm'
                       : 'px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-sm'">
                     {{ entry.tier }}
@@ -63,8 +63,8 @@
             type="button"
             (click)="onInspectTech(card.inspectTech)"
             class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:text-on-surface transition-colors shrink-0">
-            <span>Projects</span>
-            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+            <span>{{ t('Projects') }}</span>
+            <span class="material-symbols-outlined text-[15px] rtl-flip" aria-hidden="true">arrow_forward</span>
           </button>
         </footer>
       </article>

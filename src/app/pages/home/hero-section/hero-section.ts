@@ -4,9 +4,11 @@ import {
   DestroyRef,
   ElementRef,
   ViewChild,
+  computed,
   inject,
   signal,
 } from '@angular/core';
+import { LanguageService } from '../../../i18n/language.service';
 
 interface NeonTube {
   points: Array<{ x: number; y: number }>;
@@ -26,22 +28,24 @@ interface NeonTube {
 })
 export class HeroSection implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
 
   @ViewChild('motionCanvas') private canvasRef?: ElementRef<HTMLCanvasElement>;
 
-  readonly archReadout = signal(
+  private readonly archReadoutKey = signal(
     'Hover any architecture node above to inspect layer responsibilities.'
   );
-
-  private readonly tubes: NeonTube[] = [];
+  readonly archReadout = computed(() => this.t(this.archReadoutKey()));
   private frameId = 0;
   private width = 0;
   private height = 0;
   private dpr = 1;
   private time = 0;
+  private tubes: NeonTube[] = [];
 
-  setArchReadout(info: string): void {
-    this.archReadout.set(info);
+  setArchReadout(infoKey: string): void {
+    this.archReadoutKey.set(infoKey);
   }
 
   ngAfterViewInit(): void {

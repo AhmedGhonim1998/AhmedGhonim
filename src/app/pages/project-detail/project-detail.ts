@@ -10,6 +10,7 @@ import { ProblemSolutionSection } from './problem-solution-section/problem-solut
 import { ContributionSection } from './contribution-section/contribution-section';
 import { CasePagination } from './case-pagination/case-pagination';
 import { CASE_STUDIES, ProjectSummary } from './case-study-detail.data';
+import { LanguageService } from '../../i18n/language.service';
 
 @Component({
   selector: 'app-project-detail',
@@ -30,25 +31,28 @@ import { CASE_STUDIES, ProjectSummary } from './case-study-detail.data';
 })
 export class ProjectDetailPage {
   private readonly route = inject(ActivatedRoute);
+  private readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
   private readonly params = toSignal(this.route.paramMap, {
     initialValue: this.route.snapshot.paramMap,
   });
 
-  readonly tabs: ProjectSummary[] = CASE_STUDIES.map((project) => ({
-    id: project.id,
-    short: project.short,
-  }));
+  readonly caseStudies = computed(() => this.i18n.localizeAll(CASE_STUDIES));
+
+  readonly tabs = computed<ProjectSummary[]>(() =>
+    this.caseStudies().map((project) => ({ id: project.id, short: project.short }))
+  );
 
   readonly currentId = computed(() => {
     const id = Number(this.params().get('id'));
     return Number.isInteger(id) && id >= 1 && id <= CASE_STUDIES.length ? id : 1;
   });
 
-  readonly currentProject = computed(() => CASE_STUDIES[this.currentId() - 1]);
+  readonly currentProject = computed(() => this.caseStudies()[this.currentId() - 1]);
 
   readonly prevProject = computed(
-    () => CASE_STUDIES[(this.currentId() - 2 + CASE_STUDIES.length) % CASE_STUDIES.length]
+    () => this.caseStudies()[(this.currentId() - 2 + this.caseStudies().length) % this.caseStudies().length]
   );
 
-  readonly nextProject = computed(() => CASE_STUDIES[this.currentId() % CASE_STUDIES.length]);
+  readonly nextProject = computed(() => this.caseStudies()[this.currentId() % this.caseStudies().length]);
 }

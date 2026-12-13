@@ -3,10 +3,12 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  computed,
   inject,
   signal,
 } from '@angular/core';
 import { PROFESSIONAL_MILESTONES } from '../experience.data';
+import { LanguageService } from '../../../i18n/language.service';
 
 @Component({
   selector: 'app-experience-evolution-section',
@@ -16,11 +18,13 @@ import { PROFESSIONAL_MILESTONES } from '../experience.data';
 export class ExperienceEvolutionSection implements AfterViewInit {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
   private readonly prefersReducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  readonly milestones = PROFESSIONAL_MILESTONES;
+  readonly milestones = computed(() => this.i18n.localizeAll(PROFESSIONAL_MILESTONES));
   readonly trackActive = signal(false);
 
   ngAfterViewInit(): void {

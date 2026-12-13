@@ -2,79 +2,66 @@
 <section class="py-16 lg:py-24 border-b border-outline-variant">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
     <a routerLink="/" class="w-fit inline-flex items-center gap-2 font-label text-label-md text-primary hover:text-on-surface transition-colors">
-      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
-      <span>Back to Portfolio Overview</span>
+      <span class="material-symbols-outlined text-[16px] rtl-flip" aria-hidden="true">arrow_back</span>
+      <span>{{ t('Back to Portfolio Overview') }}</span>
     </a>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 flex flex-col gap-5">
-        <span data-design-text-token="label-md" class="hero-reveal font-label text-label-md text-primary uppercase">Career Trajectory · 2021 — Present</span>
+        <span data-design-text-token="label-md" class="hero-reveal font-label text-label-md text-primary uppercase">{{ t('Career Trajectory — 2021 — Present') }}</span>
         <h1 data-design-text-token="display-lg" class="hero-reveal hero-delay-1 font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-          Professional <span class="text-primary">Experience</span>
+          {{ t('Professional') }} <span class="text-primary">{{ t('Experience') }}</span>
         </h1>
         <p data-design-text-token="headline-sm" class="hero-reveal hero-delay-2 font-headline text-headline-sm text-on-surface text-pretty">
-          From managing IT infrastructure to engineering enterprise software solutions.
+          {{ t('From managing IT infrastructure to engineering enterprise software solutions.') }}
         </p>
         <p data-design-text-token="body-lg" class="hero-reveal hero-delay-3 font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-          My professional journey combines hands-on technical operations, enterprise software engineering, system architecture, and technical leadership. Each experience has contributed to how I approach complex technical and business challenges today.
+          {{ t('My professional journey combines hands-on technical operations, enterprise software engineering, system architecture, and technical leadership. Each experience has contributed to how I approach complex technical and business challenges today.') }}
         </p>
       </div>
 
-      <!-- Subtle Animated Visual: Evolution from Infrastructure to Software Architecture -->
       <div class="lg:col-span-5 hero-reveal hero-delay-2">
         <div class="p-6 rounded-lg bg-surface-container-low border border-outline-variant">
           <div class="flex items-center justify-between pb-3 mb-4 border-b border-outline-variant">
             <span class="font-label text-label-md text-on-surface">PROGRESSION_MODEL.SYS</span>
-            <span class="font-label text-label-sm text-primary">INFRASTRUCTURE → SOFTWARE</span>
+            <span class="font-label text-label-sm text-primary">{{ t('INFRASTRUCTURE → SOFTWARE') }}</span>
           </div>
-          <svg viewBox="0 0 420 230" class="w-full h-auto" role="img" aria-label="Progressive journey from IT infrastructure nodes to enterprise software architecture and technical leadership">
-            <!-- Base Connections -->
+          <svg viewBox="0 0 420 230" class="w-full h-auto" role="img" [attr.aria-label]="t('Progressive journey from IT infrastructure nodes to enterprise software architecture and technical leadership')">
             <g stroke="#30414A" stroke-width="1.5" fill="none">
               <path d="M72 175 L155 125"></path>
               <path d="M155 125 L255 80"></path>
               <path d="M255 80 L350 45"></path>
               <path d="M255 80 L350 115"></path>
             </g>
-            <!-- Animated Signal Paths -->
             <g stroke="#36C6B0" stroke-width="1.5" stroke-dasharray="4 4" fill="none" class="arch-pulse">
               <path d="M72 175 L155 125" style="transform-box: fill-box; transform-origin: center;"></path>
               <path d="M155 125 L255 80" style="transform-box: fill-box; transform-origin: center;"></path>
               <path d="M255 80 L350 45" style="transform-box: fill-box; transform-origin: center;"></path>
               <path d="M255 80 L350 115" style="transform-box: fill-box; transform-origin: center;"></path>
             </g>
-
-            <!-- Node 1: IT Infra (2021) -->
             <g>
               <rect x="16" y="152" width="112" height="46" rx="6" fill="#151F28" stroke="#30414A" stroke-width="1.2" class="arch-svg-box"></rect>
-              <text x="72" y="172" text-anchor="middle" fill="#B2BEC3" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-primary">IT Infrastructure</text>
-              <text x="72" y="188" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-muted">Jan 2021</text>
+              <text x="72" y="172" text-anchor="middle" fill="#B2BEC3" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-primary">{{ t('IT Infrastructure') }}</text>
+              <text x="72" y="188" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-muted">{{ t('Jan 2021') }}</text>
             </g>
-
-            <!-- Node 2: Systems Eng (2022) -->
             <g>
               <rect x="98" y="102" width="114" height="46" rx="6" fill="#151F28" stroke="#30414A" stroke-width="1.2" class="arch-svg-box"></rect>
-              <text x="155" y="122" text-anchor="middle" fill="#B2BEC3" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-primary">Systems Eng.</text>
-              <text x="155" y="138" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-muted">May 2022</text>
+              <text x="155" y="122" text-anchor="middle" fill="#B2BEC3" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-primary">{{ t('Systems Eng.') }}</text>
+              <text x="155" y="138" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-muted">{{ t('May 2022') }}</text>
             </g>
-
-            <!-- Node 3: Full Stack Eng (2023) -->
             <g>
               <rect x="192" y="56" width="126" height="48" rx="6" fill="#1B2933" stroke="#36C6B0" stroke-width="1.4" class="arch-svg-box-accent"></rect>
-              <text x="255" y="77" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" class="arch-svg-text-primary">Full Stack Eng.</text>
-              <text x="255" y="93" text-anchor="middle" fill="#36C6B0" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-accent">EgyptAir · Jul 2023</text>
+              <text x="255" y="77" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" class="arch-svg-text-primary">{{ t('Full Stack Eng.') }}</text>
+              <text x="255" y="93" text-anchor="middle" fill="#36C6B0" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-accent">EgyptAir · {{ t('Jul 2023') }}</text>
             </g>
-
-            <!-- Node 4a: Architecture & Leadership -->
             <g>
               <rect x="296" y="20" width="112" height="46" rx="6" fill="#22333D" stroke="#36C6B0" stroke-width="1.2" class="arch-svg-box-accent"></rect>
-              <text x="352" y="40" text-anchor="middle" fill="#36C6B0" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-accent">Architecture</text>
-              <text x="352" y="55" text-anchor="middle" fill="#F3F1EA" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-primary">&amp; Team Lead</text>
+              <text x="352" y="40" text-anchor="middle" fill="#36C6B0" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-accent">{{ t('Architecture') }}</text>
+              <text x="352" y="55" text-anchor="middle" fill="#F3F1EA" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-primary">{{ t('& Team Lead') }}</text>
             </g>
-
-            <!-- Node 4b: Enterprise Apps -->
             <g>
               <rect x="296" y="92" width="112" height="46" rx="6" fill="#1B2933" stroke="#30414A" stroke-width="1.2" class="arch-svg-box"></rect>
-              <text x="352" y="112" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-primary">Enterprise Apps</text>
+              <text x="352" y="112" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="11" font-weight="600" class="arch-svg-text-primary">{{ t('Enterprise Apps') }}</text>
               <text x="352" y="127" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="9.5" class="arch-svg-text-muted">.NET · Angular</text>
             </g>
           </svg>

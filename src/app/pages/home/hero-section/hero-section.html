@@ -13,42 +13,42 @@
         <div class="hero-reveal flex flex-wrap items-center gap-3">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant">
             <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
-            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">.NET &amp; Angular | Enterprise Solutions | Technical Leadership</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">{{ t('.NET & Angular | Enterprise Solutions | Technical Leadership') }}</span>
           </span>
         </div>
 
         <h1 data-design-text-token="display-lg" class="hero-reveal hero-delay-1 font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
-          Building software that solves <span class="text-primary">real-world problems.</span>
+          {{ t('Building software that solves real-world problems.') }}
         </h1>
 
         <p data-design-text-token="body-lg" class="hero-reveal hero-delay-2 font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
-          I'm <strong class="text-on-surface font-semibold">Ahmed Ashraf</strong>, a Full Stack Software Engineer focused on building enterprise applications, designing practical software architectures, and turning complex business workflows into reliable digital solutions.
+          {{ t("I'm Ahmed Ashraf, a Full Stack Software Engineer focused on building enterprise applications, designing practical software architectures, and turning complex business workflows into reliable digital solutions.") }}
         </p>
 
         <div class="hero-reveal hero-delay-3 flex flex-wrap items-center gap-4 pt-2">
           <a href="#projects" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg" class="font-body text-label-lg">Explore My Work</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">{{ t('Explore My Work') }}</span>
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
           </a>
 
           <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
-            <span data-design-text-token="label-lg" class="font-body text-label-lg">Let's Connect</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">{{ t("Let's Connect") }}</span>
           </a>
         </div>
 
         <div class="hero-reveal hero-delay-4 pt-6 border-t border-outline-variant flex flex-wrap items-center gap-6">
           <a href="https://www.linkedin.com/in/ahmed-ashraf-837a88209/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
-            <span data-design-text-token="label-lg" class="font-body text-label-lg">LinkedIn</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">{{ t('LinkedIn') }}</span>
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
           </a>
           <a href="https://github.com/AhmedGhonim1998" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
-            <span data-design-text-token="label-lg" class="font-body text-label-lg">GitHub</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">{{ t('GitHub') }}</span>
             <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
           </a>
           <span class="text-outline-variant hidden sm:inline" aria-hidden="true">|</span>
-          <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">EgyptAir · Jul 2023 — Present</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-outline tabular-nums">{{ t('EgyptAir · Jul 2023 — Present') }}</span>
         </div>
       </div>
 
@@ -58,9 +58,9 @@
           <div class="flex items-center justify-between pb-4 mb-4 border-b border-outline-variant">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">hub</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">SYSTEM_TOPOLOGY.ARCH</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">{{ t('SYSTEM_TOPOLOGY.ARCH') }}</span>
             </div>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">ENTERPRISE_PATTERN</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">{{ t('ENTERPRISE_PATTERN') }}</span>
           </div>
 
           <svg viewBox="0 0 440 330" class="w-full h-auto" role="img" aria-label="Abstract enterprise software architecture diagram showing Angular client, API Gateway, .NET Core services, and SQL Server">
@@ -77,34 +77,34 @@
               <path d="M220 162 L335 206" style="transform-box: fill-box; transform-origin: center;"></path>
             </g>
 
-            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('Angular SPA: Role-based UI, RxJS state streams, responsive operational dashboards.')" style="transform-box: fill-box; transform-origin: center;">
+            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('angular-client-layer')" style="transform-box: fill-box; transform-origin: center;">
               <rect x="130" y="16" width="180" height="52" rx="8" fill="#1B2933" stroke="#36C6B0" stroke-width="1.2" class="arch-svg-box-accent"></rect>
-              <text x="220" y="38" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="13" font-weight="600" class="arch-svg-text-primary">Angular Client Layer</text>
-              <text x="220" y="55" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">TypeScript · RxJS · Guards</text>
+              <text x="220" y="38" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="13" font-weight="600" class="arch-svg-text-primary">{{ t('Angular Client Layer') }}</text>
+              <text x="220" y="55" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">{{ t('TypeScript · RxJS · Guards') }}</text>
             </g>
 
-            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('API Gateway &amp; RBAC: Token validation, request routing, audit logging, and policy enforcement.')" style="transform-box: fill-box; transform-origin: center;">
+            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('api-gateway-rbac')" style="transform-box: fill-box; transform-origin: center;">
               <rect x="120" y="112" width="200" height="50" rx="8" fill="#22333D" stroke="#30414A" stroke-width="1.2" class="arch-svg-box"></rect>
-              <text x="220" y="134" text-anchor="middle" fill="#36C6B0" font-family="Inter, sans-serif" font-size="13" font-weight="600" class="arch-svg-text-accent">API Gateway &amp; RBAC</text>
-              <text x="220" y="150" text-anchor="middle" fill="#B2BEC3" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">REST · JWT · Policy Auth</text>
+              <text x="220" y="134" text-anchor="middle" fill="#36C6B0" font-family="Inter, sans-serif" font-size="13" font-weight="600" class="arch-svg-text-accent">{{ t('API Gateway & RBAC') }}</text>
+              <text x="220" y="150" text-anchor="middle" fill="#B2BEC3" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">{{ t('REST · JWT · Policy Auth') }}</text>
             </g>
 
-            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('.NET Core Domain Services: Clean Architecture, business rules, workflow state machines.')" style="transform-box: fill-box; transform-origin: center;">
+            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('.net-domain-core')" style="transform-box: fill-box; transform-origin: center;">
               <rect x="20" y="206" width="170" height="50" rx="8" fill="#1B2933" stroke="#30414A" stroke-width="1.2" class="arch-svg-box"></rect>
-              <text x="105" y="228" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" class="arch-svg-text-primary">.NET Domain Core</text>
-              <text x="105" y="244" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">ASP.NET · CQRS · Services</text>
+              <text x="105" y="228" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" class="arch-svg-text-primary">{{ t('.NET Domain Core') }}</text>
+              <text x="105" y="244" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">{{ t('ASP.NET · CQRS · Services') }}</text>
             </g>
 
-            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('Background Workers &amp; Integration: Async job queues, notifications, and cross-system sync.')" style="transform-box: fill-box; transform-origin: center;">
+            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('background-workers-integration')" style="transform-box: fill-box; transform-origin: center;">
               <rect x="250" y="206" width="170" height="50" rx="8" fill="#1B2933" stroke="#30414A" stroke-width="1.2" class="arch-svg-box"></rect>
-              <text x="335" y="228" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" class="arch-svg-text-primary">Workflow Engine</text>
-              <text x="335" y="244" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">Approvals · Audit · Sync</text>
+              <text x="335" y="228" text-anchor="middle" fill="#F3F1EA" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" class="arch-svg-text-primary">{{ t('Workflow Engine') }}</text>
+              <text x="335" y="244" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">{{ t('Approvals · Audit · Sync') }}</text>
             </g>
 
-            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('SQL Server Persistence: Normalized schemas, indexed queries, EF Core &amp; stored procedures.')" style="transform-box: fill-box; transform-origin: center;">
+            <g class="arch-node cursor-pointer" (mouseenter)="setArchReadout('sql-server-persistence')" style="transform-box: fill-box; transform-origin: center;">
               <rect x="130" y="276" width="180" height="44" rx="8" fill="#101820" stroke="#30414A" stroke-width="1.2" class="arch-svg-box"></rect>
-              <text x="220" y="296" text-anchor="middle" fill="#65C99A" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" class="arch-svg-text-accent">SQL Server Data Tier</text>
-              <text x="220" y="311" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">EF Core · Indexed Schemas</text>
+              <text x="220" y="296" text-anchor="middle" fill="#65C99A" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" class="arch-svg-text-accent">{{ t('SQL Server Data Tier') }}</text>
+              <text x="220" y="311" text-anchor="middle" fill="#89969F" font-family="JetBrains Mono, monospace" font-size="10" class="arch-svg-text-muted">{{ t('EF Core · Indexed Schemas') }}</text>
             </g>
           </svg>
 
@@ -120,8 +120,8 @@
 
     <!-- Scroll Indicator -->
     <div class="mt-14 flex justify-center">
-      <a href="#about" aria-label="Scroll to About section" class="inline-flex flex-col items-center gap-1.5 text-outline hover:text-primary transition-colors duration-state-change">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">Scroll</span>
+      <a href="#about" aria-label="{{ t('Scroll to About section') }}" class="inline-flex flex-col items-center gap-1.5 text-outline hover:text-primary transition-colors duration-state-change">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">{{ t('Scroll') }}</span>
         <span class="material-symbols-outlined text-[20px] scroll-cue-anim" aria-hidden="true">keyboard_arrow_down</span>
       </a>
     </div>

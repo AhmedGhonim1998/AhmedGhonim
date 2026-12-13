@@ -2,15 +2,14 @@
 <div class="flex flex-col gap-8">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
     <div class="flex flex-col gap-2 max-w-2xl">
-      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">EgyptAir Project Portfolio</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('EgyptAir Project Portfolio') }}</span>
       <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
-        Selected Projects &amp; Contributions
+        {{ t('Selected Projects & Contributions') }}
       </h3>
     </div>
 
-    <!-- Interactive Category / Status Filter -->
-    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter EgyptAir projects">
-      @for (filter of filters; track filter.value) {
+    <div class="flex flex-wrap gap-2" role="group" [attr.aria-label]="t('Filter EgyptAir projects')">
+      @for (filter of filters(); track filter.value) {
         <button
           type="button"
           [attr.aria-pressed]="activeFilter() === filter.value"
@@ -24,9 +23,8 @@
     </div>
   </div>
 
-  <!-- 10 Project Cards Grid -->
   <div id="egyptair-projects-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-    @for (project of projects; track project.number) {
+    @for (project of projects(); track project.number) {
       <article
         [attr.data-exp-status]="project.filter"
         [class.hidden]="!isVisible(project.filter)"
@@ -39,7 +37,7 @@
             </div>
             <span [class]="'shrink-0 w-fit px-2.5 py-1 rounded-full font-label text-label-sm ' + project.statusClass">{{ project.status }}</span>
           </header>
-          <p class="font-body text-body-sm text-primary"><strong class="font-semibold">Role:</strong> {{ project.role }}</p>
+          <p class="font-body text-body-sm text-primary"><strong class="font-semibold">{{ t('Role:') }}</strong> {{ project.role }}</p>
           <p class="font-body text-body-md text-on-surface-variant">
             {{ project.description }}
           </p>

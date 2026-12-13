@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LanguageService } from '../../../i18n/language.service';
 
 @Component({
   selector: 'app-contact-header-section',
@@ -7,4 +8,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './contact-header-section.html',
   styleUrl: './contact-header-section.css',
 })
-export class ContactHeaderSection {}
+export class ContactHeaderSection {
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
+}

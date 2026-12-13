@@ -1,5 +1,5 @@
 <!-- Project Selector Pills (01 - 10) -->
-<div id="project-selector" class="flex flex-wrap gap-2" role="tablist" aria-label="Select project case study">
+<div id="project-selector" class="flex flex-wrap gap-2" role="tablist" [attr.aria-label]="t('Select project case study')">
   @for (project of projects(); track project.id) {
     <a
       [routerLink]="['/projects', project.id]"

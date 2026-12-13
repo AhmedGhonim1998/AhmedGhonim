@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
@@ -7,6 +7,7 @@ import {
   WEB3FORMS_ACCESS_KEY,
   WEB3FORMS_ENDPOINT,
 } from '../contact.data';
+import { LanguageService } from '../../../i18n/language.service';
 
 type SubmitState = 'idle' | 'sending' | 'success' | 'error';
 
@@ -24,12 +25,15 @@ interface Web3FormsResponse {
 export class ContactFormSection {
   private readonly http = inject(HttpClient);
   private readonly formBuilder = inject(NonNullableFormBuilder);
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
 
   readonly topics = CONTACT_TOPICS;
   readonly contactEmail = CONTACT_EMAIL;
   readonly selectedTopic = signal(CONTACT_TOPICS[0]);
   readonly submitState = signal<SubmitState>('idle');
   readonly showValidationError = signal(false);
+  readonly selectedTopicLabel = computed(() => this.t(this.selectedTopic()));
 
   readonly form = this.formBuilder.group({
     name: ['', Validators.required],
@@ -58,6 +62,7 @@ export class ContactFormSection {
 
     const { name, organization, replyTo, message } = this.form.getRawValue();
     const topic = this.selectedTopic();
+    const email = this.isEmail(replyTo) ? replyTo.trim() : undefined;
 
     this.http
       .post<Web3FormsResponse>(WEB3FORMS_ENDPOINT, {
@@ -66,7 +71,8 @@ export class ContactFormSection {
         from_name: name,
         name,
         organization: organization.trim() || undefined,
-        replyto: this.isEmail(replyTo) ? replyTo.trim() : undefined,
+        email,
+        replyto: email,
         contact: replyTo.trim(),
         topic,
         message,

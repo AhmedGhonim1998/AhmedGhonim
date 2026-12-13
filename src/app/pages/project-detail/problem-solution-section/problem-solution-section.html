@@ -1,13 +1,13 @@
 <!-- Problem & Solution Grid -->
 <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
   <div class="p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3 h-full">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Business Problem</span>
+    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Business Problem') }}</span>
     <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
       {{ project().problem }}
     </p>
   </div>
   <div class="p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3 h-full">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Solution Approach</span>
+    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Solution Approach') }}</span>
     <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
       {{ project().solution }}
     </p>

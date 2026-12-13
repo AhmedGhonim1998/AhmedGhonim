@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { LanguageService } from '../../i18n/language.service';
 
 @Component({
   selector: 'app-navbar',
@@ -11,6 +12,8 @@ import { RouterLink } from '@angular/router';
 export class Navbar implements OnInit {
   readonly activePage = input<'home' | 'projects' | 'skills' | 'about' | 'experience' | 'contact'>('home');
   private readonly document = inject(DOCUMENT);
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
 
   readonly mobileMenuOpen = signal(false);
   readonly isLightTheme = signal(false);

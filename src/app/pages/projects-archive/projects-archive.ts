@@ -14,6 +14,7 @@ import { Navbar } from '../../sharedComponents/navbar/navbar';
 import { Footer } from '../../sharedComponents/footer/footer';
 import { ArchiveHeaderSection } from './archive-header-section/archive-header-section';
 import { ArchiveGridSection } from './archive-grid-section/archive-grid-section';
+import { LanguageService } from '../../i18n/language.service';
 
 export type CaseFilter = 'all' | 'production' | 'completed' | 'development' | 'planning' | 'committee';
 
@@ -50,6 +51,7 @@ export class ProjectsArchivePage implements AfterViewInit {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
+  private readonly i18n = inject(LanguageService);
   private revealObserver?: IntersectionObserver;
   private readonly prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -220,9 +222,11 @@ export class ProjectsArchivePage implements AfterViewInit {
     },
   ];
 
+  readonly localizedCaseStudies = computed(() => this.i18n.localizeAll(this.caseStudies));
+
   readonly filteredCases = computed<ArchiveCaseStudyItem[]>(() => {
     const filter = this.activeFilter();
-    return this.caseStudies
+    return this.localizedCaseStudies()
       .map((caseStudy, index) => ({ case: caseStudy, index }))
       .filter((item) => filter === 'all' || item.case.category === filter);
   });

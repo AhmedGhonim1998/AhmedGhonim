@@ -1,7 +1,7 @@
 <!-- Technical Contribution & Accuracy Boundaries -->
 <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
   <div class="lg:col-span-7 p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
-    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Technical Contribution &amp; Capabilities</span>
+    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Technical Contribution & Capabilities') }}</span>
     <ul class="flex flex-col gap-3 text-body-md text-on-surface-variant">
       @for (bullet of project().bullets; track bullet) {
         <li class="flex items-start gap-2.5">
@@ -14,14 +14,14 @@
 
   <div class="lg:col-span-5 flex flex-col gap-6">
     <div class="p-6 rounded-md bg-surface-container border border-outline-variant flex flex-col gap-2">
-      <span data-design-text-token="label-md" class="font-label text-label-md text-success uppercase">Business Context &amp; Outcome</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-success uppercase">{{ t('Business Context & Outcome') }}</span>
       <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
         {{ project().impact }}
       </p>
     </div>
 
     <div class="p-6 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
-      <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">Scope &amp; Ownership Note</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">{{ t('Scope & Ownership Note') }}</span>
       <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
         {{ project().note }}
       </p>
