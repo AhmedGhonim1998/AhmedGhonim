@@ -1,0 +1,200 @@
+﻿<!-- 6. Featured Projects & Case Studies -->
+<section id="projects" class="py-20 lg:py-28 border-b border-outline-variant">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+      <div class="flex flex-col gap-3 max-w-2xl">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Featured Case Studies</span>
+        <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-surface">Selected Enterprise Solutions</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Four flagship initiatives shown below. Explore the complete 10-project case study archive for full architectural diagrams, roles, and technical breakdowns.
+        </p>
+      </div>
+
+      <a routerLink="/projects" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg">View All 10 Projects</span>
+        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+      <!-- PROJECT 01 -->
+      <article data-project-card="0" data-status="completed" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card reveal-on-scroll p-6 rounded-md bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-6 h-full">
+        <div class="flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">01 Â· Enterprise Integration</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">GDS to Altea NDC Migration</h3>
+            </div>
+            <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-primary border border-primary">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Completed Contribution</span>
+            </span>
+          </header>
+
+          <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-1.5 text-center">
+              <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Before:</span>
+              <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Amadeus</span>
+              <span class="material-symbols-outlined text-outline text-[14px]" aria-hidden="true">arrow_forward</span>
+              <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Intermediary</span>
+              <span class="material-symbols-outlined text-outline text-[14px]" aria-hidden="true">arrow_forward</span>
+              <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Internal</span>
+            </div>
+            <div class="flex items-center justify-between gap-1.5 text-center">
+              <span class="px-2 py-1 rounded bg-secondary-container border border-primary font-label text-label-sm text-primary">After:</span>
+              <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Amadeus</span>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <span class="px-2 py-1 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">Direct REST/XML</span>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Internal</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Contributed to modernizing EgyptAir's distribution integration architecture by implementing direct REST/XML communication between Amadeus and internal systems.</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline"><strong class="text-on-surface">My Role:</strong> Backend Integration Developer (Collaborative)</p>
+          </div>
+        </div>
+
+        <footer class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">.NET</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">REST / XML</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">NDC</span>
+          </div>
+          <button type="button" (click)="caseSelected.emit(0)" class="inline-flex items-center gap-1.5 text-primary hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">View Case Study</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- PROJECT 02 -->
+      <article data-project-card="1" data-status="production" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card reveal-on-scroll p-6 rounded-md bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-6 h-full">
+        <div class="flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">02 Â· Internal IT Helpdesk Automation</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">AirBot</h3>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-success">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Deployed / In Use</span>
+            </span>
+          </header>
+
+          <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-1.5 text-center">
+            <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Employee</div>
+            <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+            <div class="px-2 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">Keyword Index</div>
+            <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+            <div class="px-2 py-1.5 rounded bg-success-container border border-success font-label text-label-sm text-on-success-container">Fix / Ticket</div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Designed and independently developed an internal IT helpdesk chatbot using Botpress, custom keyword tokenization, pre-indexing, and rule-based flows (non-LLM).</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline"><strong class="text-on-surface">My Role:</strong> Sole Developer &amp; Solution Designer</p>
+          </div>
+        </div>
+
+        <footer class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">Botpress</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">Custom Indexing</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">Rule-Based</span>
+          </div>
+          <button type="button" (click)="caseSelected.emit(1)" class="inline-flex items-center gap-1.5 text-primary hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">View Case Study</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- PROJECT 03 -->
+      <article data-project-card="2" data-status="completed" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card reveal-on-scroll p-6 rounded-md bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-6 h-full">
+        <div class="flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">03 Â· Legacy Application Modernization</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">PS EgyptAir Payroll Portal</h3>
+            </div>
+            <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-primary border border-primary">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Completed / Rebuilt</span>
+            </span>
+          </header>
+
+          <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-2 text-center">
+            <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-outline">Legacy WebForms</div>
+            <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">arrow_forward</span>
+            <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">ASP.NET Core MVC + New Schema</div>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Rebuilt a legacy employee payslip viewing portal from the ground up with ASP.NET Core MVC, redesigned database schema, data migration, and night cutover.</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline"><strong class="text-on-surface">My Role:</strong> Sole Developer (UI/UX, Backend, Schema &amp; Cutover)</p>
+          </div>
+        </div>
+
+        <footer class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">ASP.NET Core MVC</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">SQL Server</span>
+          </div>
+          <button type="button" (click)="caseSelected.emit(2)" class="inline-flex items-center gap-1.5 text-primary hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">View Case Study</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- PROJECT 05 -->
+      <article data-project-card="3" data-status="production" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="project-card reveal-on-scroll p-6 rounded-md bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change ease-state-change flex flex-col justify-between gap-6 h-full">
+        <div class="flex flex-col gap-4">
+          <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">05 Â· Desktop Engineering Tool</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">AirReports Optimizer</h3>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container border border-success">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">In Production</span>
+            </span>
+          </header>
+
+          <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-2 text-center">
+            <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">20.97 MB</div>
+            <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">arrow_forward</span>
+            <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary tabular-nums">4.40 MB</div>
+            <span class="px-2.5 py-1.5 rounded bg-success-container border border-success font-label text-label-sm text-on-success-container tabular-nums">~79% smaller</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Standalone Windows WPF desktop application bundling a Python PDF optimization engine (pdf-diet via PyInstaller) with zero manual setup for employees.</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline"><strong class="text-on-surface">My Role:</strong> Sole Developer (UI/UX &amp; Full WPF Implementation)</p>
+          </div>
+        </div>
+
+        <footer class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">.NET 8 / WPF</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">pdf-diet</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">PyInstaller</span>
+          </div>
+          <button type="button" (click)="caseSelected.emit(3)" class="inline-flex items-center gap-1.5 text-primary hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">View Case Study</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+
+    <div class="mt-10 flex justify-center reveal-on-scroll">
+      <a routerLink="/projects" class="inline-flex items-center gap-2 px-6 py-3 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-label-lg transition-colors duration-state-change">
+        <span>Browse All 10 Enterprise Case Studies</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
+      </a>
+    </div>
+  </div>
+</section>
+

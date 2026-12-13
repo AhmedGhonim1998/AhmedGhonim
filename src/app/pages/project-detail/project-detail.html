@@ -1,0 +1,39 @@
+<div class="bg-surface text-on-surface font-body min-h-[1024px] antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <app-navbar activePage="projects" />
+
+  <main class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-10">
+
+      <!-- Top Contextual Bar + Project 01-10 Switcher -->
+      <div class="flex flex-col gap-6 pb-8 border-b border-outline-variant">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <a routerLink="/projects" class="inline-flex items-center gap-2 font-label text-label-md text-primary hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>All 10 Case Studies</span>
+          </a>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-outline">Interactive Case Study Sample · Select 01–10</span>
+        </div>
+
+        <app-project-selector [projects]="tabs" [activeId]="currentId()" />
+      </div>
+
+      <!-- Case Study Page Body -->
+      @for (project of [currentProject()]; track project.id) {
+        <article class="case-animate flex flex-col gap-10">
+          <app-case-study-header [project]="project" />
+
+          <app-case-study-diagram [projectId]="project.id" />
+
+          <app-problem-solution-section [project]="project" />
+
+          <app-contribution-section [project]="project" />
+
+          <app-case-pagination [prev]="prevProject()" [next]="nextProject()" />
+        </article>
+      }
+    </div>
+  </main>
+
+  <app-footer />
+</div>

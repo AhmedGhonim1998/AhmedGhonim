@@ -1,0 +1,46 @@
+<!-- Page Header & Category Filter -->
+<section class="flex flex-col gap-6 pb-10 border-b border-outline-variant">
+  <a routerLink="/" class="w-fit inline-flex items-center gap-2 font-label text-label-md text-primary hover:text-on-surface transition-colors">
+    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+    <span>Back to Portfolio Overview</span>
+  </a>
+
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div class="flex flex-col gap-3 max-w-3xl">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Technical Capabilities</span>
+      <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-surface text-balance">
+        Core Stack, Architecture &amp; <span class="text-primary">Engineering Practices</span>
+      </h1>
+      <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+        Technologies and architectural disciplines applied across enterprise systems at EgyptAir—distinguishing daily production tools from supporting project stacks.
+      </p>
+    </div>
+
+    <!-- Legend: Primary vs Supporting (No Fake Percentages) -->
+    <div class="flex flex-wrap items-center gap-3 shrink-0">
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary-container text-primary border border-primary font-label text-label-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+        <span>Primary Enterprise Stack</span>
+      </span>
+      <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-outline" aria-hidden="true"></span>
+        <span>Supporting / Project Stack</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Category Filter Chips -->
+  <div class="flex flex-wrap items-center gap-2 pt-2" role="group" aria-label="Filter skills by domain">
+    @for (filter of filters; track filter.value) {
+      <button
+        type="button"
+        [attr.aria-pressed]="activeFilter() === filter.value"
+        (click)="selectFilter(filter.value)"
+        [class]="activeFilter() === filter.value
+          ? 'skill-filter-btn px-3.5 py-1.5 rounded-full bg-secondary-container text-primary border border-primary font-label text-label-md transition-colors duration-state-change'
+          : 'skill-filter-btn px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors duration-state-change'">
+        {{ filter.label }}
+      </button>
+    }
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<!-- Hero Header -->
+<header class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <div class="lg:col-span-8 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center gap-3">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ project().eyebrow }}</span>
+      <span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label text-label-md" [class]="project().statusClass">
+        {{ project().status }}
+      </span>
+    </div>
+    <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-on-surface text-balance">
+      {{ project().title }}
+    </h1>
+    <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+      {{ project().summary }}
+    </p>
+  </div>
+
+  <!-- Metadata Sidebar Card -->
+  <aside class="lg:col-span-4 p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">My Role</span>
+      <p data-design-text-token="title-md" class="font-body text-title-md text-on-surface">{{ project().role }}</p>
+    </div>
+    <div class="pt-4 border-t border-outline-variant flex flex-col gap-2">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">Technology &amp; Scope</span>
+      <div class="flex flex-wrap gap-2">
+        @for (tech of project().stack; track tech) {
+          <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-md">{{ tech }}</span>
+        }
+      </div>
+    </div>
+  </aside>
+</header>

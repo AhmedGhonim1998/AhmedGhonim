@@ -1,0 +1,90 @@
+<div class="bg-surface text-on-surface font-body min-h-[1024px] antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <app-navbar />
+
+  <main>
+    <app-hero-section />
+    <app-about-section />
+    <app-experience-section />
+    <app-featured-projects-section (caseSelected)="openCase($event)" />
+    <app-skills-section />
+
+    <!-- 9. Personal Projects & Technical Exploration -->
+    <section id="exploration" class="py-16 lg:py-20 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="p-6 lg:p-8 rounded-md bg-surface-container-low border border-outline-variant reveal-on-scroll flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-2xl">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">Continuous Learning</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Personal Projects &amp; Technical Exploration
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              A dedicated space for independent experiments, architectural prototypes, and open-source exploration on GitHub—kept distinct from enterprise production systems.
+            </p>
+          </div>
+          <a href="https://github.com/AhmedGhonim1998" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded bg-surface-container text-on-surface border border-outline-variant hover:border-primary font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">code</span>
+            <span>Explore GitHub Repositories</span>
+            <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <app-contact-section />
+  </main>
+
+  <app-footer />
+
+  <!-- Interactive Case Study Modal / Drawer -->
+  @if (selectedCase(); as cs) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-scrim/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" (click)="onModalBackdropClick($event)">
+      <div class="w-full max-w-3xl max-h-[921px] overflow-y-auto rounded-lg bg-surface-container-low border border-outline-variant p-6 sm:p-8 flex flex-col gap-6" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+        <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
+          <div class="flex flex-col gap-2">
+            <span class="w-fit inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label text-label-md" [class]="cs.statusClass">
+              {{ cs.status }}
+            </span>
+            <h3 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">{{ cs.title }}</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">{{ cs.role }}</p>
+          </div>
+          <button type="button" aria-label="Close case study" (click)="closeCase()" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Business Problem</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">{{ cs.problem }}</p>
+          </div>
+          <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Solution</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">{{ cs.solution }}</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Technical Contribution</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">{{ cs.contribution }}</p>
+        </div>
+
+        <div class="p-4 rounded bg-surface-container border border-outline-variant flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-success uppercase">Business Impact</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">{{ cs.impact }}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-outline-variant">
+          <div class="flex flex-wrap gap-2">
+            @for (item of cs.stack; track item) {
+              <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">{{ item }}</span>
+            }
+          </div>
+          <button type="button" (click)="closeCase()" class="px-5 py-2 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-label-lg transition-colors">
+            Close Overview
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

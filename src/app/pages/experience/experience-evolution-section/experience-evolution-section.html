@@ -1,0 +1,43 @@
+<!-- Professional Evolution Visual (Horizontal on Desktop, Vertical on Mobile) -->
+<section aria-labelledby="evolution-heading" class="py-14 lg:py-16 border-b border-outline-variant bg-surface-dim">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Professional Evolution</span>
+        <h2 id="evolution-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Four Stages of Technical Growth
+        </h2>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline">INDEPENDENT ORGANIZATIONS · CONTINUOUS PROGRESSION</span>
+    </div>
+
+    <div class="relative">
+      <!-- Desktop Horizontal Animated Track -->
+      <div class="hidden lg:block absolute left-8 right-8 top-6 h-0.5 bg-outline-variant" aria-hidden="true"></div>
+      <div
+        id="evolution-track-x"
+        class="hidden lg:block evolution-line-x absolute left-8 right-8 top-6 h-0.5 bg-primary"
+        [class.is-active]="trackActive()"
+        aria-hidden="true"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 relative">
+        @for (milestone of milestones; track milestone.index) {
+          <div class="reveal-on-scroll flex lg:flex-col gap-4">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0 z-10" [class]="milestone.circleClass">
+              @if (milestone.icon) {
+                <span class="material-symbols-outlined text-[20px]" [class]="milestone.indexClass" aria-hidden="true">{{ milestone.icon }}</span>
+              } @else {
+                <span class="font-label text-label-md" [class]="milestone.indexClass">{{ milestone.index }}</span>
+              }
+            </div>
+            <div class="p-4 rounded-md flex-1 flex flex-col gap-1.5" [class]="milestone.cardClass">
+              <span class="font-label text-label-sm tabular-nums" [class]="milestone.dateClass">{{ milestone.date }}</span>
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">{{ milestone.title }}</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">{{ milestone.org }} · {{ milestone.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

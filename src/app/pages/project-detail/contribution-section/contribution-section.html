@@ -1,0 +1,30 @@
+<!-- Technical Contribution & Accuracy Boundaries -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <div class="lg:col-span-7 p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Technical Contribution &amp; Capabilities</span>
+    <ul class="flex flex-col gap-3 text-body-md text-on-surface-variant">
+      @for (bullet of project().bullets; track bullet) {
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+          <span>{{ bullet }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="lg:col-span-5 flex flex-col gap-6">
+    <div class="p-6 rounded-md bg-surface-container border border-outline-variant flex flex-col gap-2">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-success uppercase">Business Context &amp; Outcome</span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+        {{ project().impact }}
+      </p>
+    </div>
+
+    <div class="p-6 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">Scope &amp; Ownership Note</span>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+        {{ project().note }}
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,141 @@
+<!-- 10-Project Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+  @for (item of items(); track item.index) {
+    <article
+      [attr.data-status]="item.case.category"
+      data-component-id="card-action"
+      data-component-type="card"
+      data-component-variant="action"
+      class="project-card reveal-on-scroll p-6 rounded-md bg-surface-container-low border border-outline-variant hover:border-primary hover:bg-surface-container transition-colors duration-state-change flex flex-col justify-between gap-6 h-full">
+      <div class="flex flex-col gap-4">
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-outline uppercase">{{ item.case.label }}</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">{{ item.case.heading }}</h2>
+          </div>
+          <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border" [class]="item.case.statusClass">
+            <span class="w-1.5 h-1.5 rounded-full" [class]="statusDotClass(item.case.category)" aria-hidden="true"></span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">{{ item.case.status }}</span>
+          </span>
+        </header>
+
+        @switch (item.index) {
+          @case (0) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-1 text-center">
+                <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Before:</span>
+                <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Amadeus</span>
+                <span class="material-symbols-outlined text-outline text-[14px]" aria-hidden="true">arrow_forward</span>
+                <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Intermediary</span>
+                <span class="material-symbols-outlined text-outline text-[14px]" aria-hidden="true">arrow_forward</span>
+                <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Internal</span>
+              </div>
+              <div class="flex items-center justify-between gap-1 text-center">
+                <span class="px-2 py-1 rounded bg-secondary-container border border-primary font-label text-label-sm text-primary">After:</span>
+                <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Amadeus</span>
+                <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+                <span class="px-2 py-1 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">Direct REST/XML</span>
+                <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+                <span class="px-2 py-1 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Internal</span>
+              </div>
+            </div>
+          }
+          @case (1) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-1.5 text-center">
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Employee</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">KB Keyword Search</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1.5 rounded bg-success-container border border-success font-label text-label-sm text-on-success-container">Fix or Ticket</div>
+            </div>
+          }
+          @case (2) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-2 text-center">
+              <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-outline">Legacy WebForms</div>
+              <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">ASP.NET Core MVC + New Schema</div>
+            </div>
+          }
+          @case (3) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-1.5 text-center">
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Org Hierarchy</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">Auto Scoring</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Payroll Inputs</div>
+            </div>
+          }
+          @case (4) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-2 text-center">
+              <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant tabular-nums">20.97 MB</div>
+              <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2.5 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary tabular-nums">4.40 MB</div>
+              <span class="px-2.5 py-1.5 rounded bg-success-container border border-success font-label text-label-sm text-on-success-container tabular-nums">~79% smaller</span>
+            </div>
+          }
+          @case (5) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-1.5 text-center">
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Crew Assigned</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">Progress &amp; Notes</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1.5 rounded bg-success-container border border-success font-label text-label-sm text-on-success-container">Fleet Sign-Off</div>
+            </div>
+          }
+          @case (6) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-dashed border-outline flex items-center justify-between gap-1 text-center">
+              <div class="px-2 py-1 rounded bg-surface-container-low font-label text-label-sm text-on-surface-variant">Candidate</div>
+              <span class="material-symbols-outlined text-outline text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1 rounded bg-surface-container-low font-label text-label-sm text-on-surface-variant">Application</div>
+              <span class="material-symbols-outlined text-outline text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1 rounded bg-surface-container-low font-label text-label-sm text-on-surface-variant">HR Review</div>
+            </div>
+          }
+          @case (7) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant grid grid-cols-2 gap-2 text-center">
+              <div class="p-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface">Public Corporate Site</div>
+              <div class="p-2 rounded bg-surface-container-low border border-warning font-label text-label-sm text-warning">Admin CMS Dashboard</div>
+            </div>
+          }
+          @case (8) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-1 text-center">
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Preventive Med</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">qr_code_2</span>
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Security</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">qr_code_2</span>
+              <div class="px-2 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">Cabin Crew</div>
+            </div>
+          }
+          @case (9) {
+            <div class="p-3.5 rounded bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-1 text-center">
+              <div class="px-2 py-1 rounded bg-surface-container-low font-label text-label-sm text-on-surface">Tech Eval</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1 rounded bg-surface-container-low font-label text-label-sm text-on-surface">Risk Check</div>
+              <span class="material-symbols-outlined text-primary text-[14px]" aria-hidden="true">arrow_forward</span>
+              <div class="px-2 py-1 rounded bg-surface-container-low border border-primary font-label text-label-sm text-primary">Regulatory</div>
+            </div>
+          }
+        }
+
+        <div class="flex flex-col gap-2">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">{{ item.case.cardDescription }}</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
+            <strong class="text-on-surface">My Role:</strong> {{ item.case.role.replace('My Role: ', '') }}
+          </p>
+        </div>
+      </div>
+
+      <footer class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2">
+          @for (tech of item.case.cardStack; track tech) {
+            <span class="px-2.5 py-1 rounded-sm bg-surface-container-high font-label text-label-sm" [class]="tech === 'Conceptual Workflow' ? 'text-outline' : 'text-on-surface-variant'">{{ tech }}</span>
+          }
+        </div>
+        <a [routerLink]="['/projects', item.index + 1]" class="inline-flex items-center gap-1.5 text-primary hover:text-on-surface transition-colors">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">View Case Study</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </footer>
+    </article>
+  }
+</div>

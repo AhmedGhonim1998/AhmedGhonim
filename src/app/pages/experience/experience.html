@@ -1,0 +1,29 @@
+<div class="bg-surface text-on-surface font-body min-h-[1024px] antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <app-navbar activePage="experience" />
+
+  <main id="experience-main">
+
+    <app-experience-header-section />
+
+    <app-experience-evolution-section />
+
+    <!-- Featured Experience — EgyptAir (Dominant Section) -->
+    <section id="egyptair" aria-labelledby="egyptair-heading" class="py-20 lg:py-28 border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-14">
+
+        <app-egyptair-overview-section />
+
+        <app-egyptair-projects-section
+          [activeFilter]="activeFilter()"
+          (filterChange)="setFilter($event)" />
+
+      </div>
+    </section>
+
+    <app-earlier-experience-section />
+
+  </main>
+
+  <app-footer />
+</div>

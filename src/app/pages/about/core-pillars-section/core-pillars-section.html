@@ -1,0 +1,23 @@
+<!-- Section 2: Six Core Engineering Pillars -->
+<section aria-labelledby="pillars-heading" class="flex flex-col gap-8">
+  <div class="flex flex-col gap-2 max-w-2xl">
+    <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">01 · Core Pillars</span>
+    <h2 id="pillars-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+      What I Bring to Engineering Teams
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+    @for (pillar of pillars; track pillar.title) {
+      <article class="reveal-on-scroll p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3 h-full">
+        <header class="flex items-center justify-between gap-3">
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">{{ pillar.title }}</h3>
+          <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">{{ pillar.icon }}</span>
+        </header>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          {{ pillar.description }}
+        </p>
+      </article>
+    }
+  </div>
+</section>

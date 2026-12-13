@@ -1,0 +1,33 @@
+<!-- Engineering Capabilities & Leadership Matrix -->
+<section
+  data-skill-domain="architecture"
+  aria-labelledby="practices-heading"
+  class="skill-domain-card flex flex-col gap-8"
+  [class.hidden]="!isVisible()">
+  <div class="flex flex-col gap-2">
+    <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">02 · Engineering &amp; Leadership</span>
+    <h2 id="practices-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+      System Architecture, Delivery &amp; Technical Decision-Making
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+    @for (capability of capabilities; track capability.title) {
+      <article class="reveal-on-scroll p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4 h-full">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">{{ capability.icon }}</span>
+            <h3 data-design-text-token="title-lg" class="font-body text-title-lg text-on-surface">{{ capability.title }}</h3>
+          </div>
+          <span class="px-2.5 py-1 rounded-sm bg-surface-container-high text-on-surface-variant font-label text-label-sm">{{ capability.tag }}</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          {{ capability.description }}
+        </p>
+        <div class="pt-3 border-t border-outline-variant font-label text-label-sm text-outline">
+          {{ capability.appliedIn }}
+        </div>
+      </article>
+    }
+  </div>
+</section>

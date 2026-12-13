@@ -1,0 +1,22 @@
+<div class="bg-surface text-on-surface font-body min-h-[1024px] antialiased selection:bg-primary-container selection:text-on-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <app-navbar activePage="about" />
+
+  <main id="about-main" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-20">
+
+      <app-about-header-section />
+
+      <app-core-pillars-section />
+
+      <app-engineering-approach-section
+        [activeStage]="activeStage()"
+        (stageChange)="selectStage($event)" />
+
+      <app-about-cta-section />
+
+    </div>
+  </main>
+
+  <app-footer />
+</div>

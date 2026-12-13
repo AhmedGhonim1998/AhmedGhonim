@@ -1,0 +1,14 @@
+<!-- Project Selector Pills (01 - 10) -->
+<div id="project-selector" class="flex flex-wrap gap-2" role="tablist" aria-label="Select project case study">
+  @for (project of projects(); track project.id) {
+    <a
+      [routerLink]="['/projects', project.id]"
+      role="tab"
+      [attr.aria-selected]="activeId() === project.id"
+      [class]="activeId() === project.id
+        ? 'proj-tab px-3 py-1.5 rounded bg-secondary-container text-primary border border-primary font-label text-label-md transition-colors'
+        : 'proj-tab px-3 py-1.5 rounded bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors'">
+      {{ project.short }}
+    </a>
+  }
+</div>

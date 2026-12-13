@@ -1,0 +1,45 @@
+<!-- Section 3: Interactive 4-Stage Engineering Approach -->
+<section aria-labelledby="approach-heading" class="p-6 lg:p-8 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-6">
+  <div class="flex flex-col gap-1.5 border-b border-outline-variant pb-5">
+    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">02 · Working Methodology</span>
+    <h2 id="approach-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+      How I Take an Operational Problem to Production
+    </h2>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Step Selector -->
+    <div class="lg:col-span-5 flex flex-col gap-2" role="tablist" aria-label="Engineering workflow stages">
+      @for (stage of stages; track stage.eyebrow; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="activeStage() === i"
+          (click)="selectStage(i)"
+          [class]="activeStage() === i
+            ? 'stage-btn text-left p-4 rounded bg-secondary-container text-primary border border-primary transition-colors'
+            : 'stage-btn text-left p-4 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary transition-colors'">
+          <span class="font-label text-label-sm block">STAGE 0{{ i + 1 }}</span>
+          <span class="font-body text-title-md block mt-0.5">{{ stage.title }}</span>
+        </button>
+      }
+    </div>
+
+    <!-- Stage Detail Panel -->
+    <div class="lg:col-span-7 p-6 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-4">
+      <span id="stage-eyebrow" class="font-label text-label-md text-primary uppercase">{{ active().eyebrow }}</span>
+      <h3 id="stage-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">
+        {{ active().title }}
+      </h3>
+      <p id="stage-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+        {{ active().description }}
+      </p>
+      <div class="p-4 rounded bg-surface-container-low border border-outline-variant flex flex-col gap-1.5">
+        <span class="font-label text-label-sm text-outline uppercase">Grounded Example</span>
+        <p id="stage-example" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+          {{ active().example }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

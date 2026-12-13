@@ -1,0 +1,53 @@
+<!-- Interactive Stack-to-Project Explorer -->
+<section
+  id="tech-explorer"
+  aria-labelledby="explorer-heading"
+  class="p-6 lg:p-8 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-6">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-outline-variant pb-5">
+    <div class="flex flex-col gap-1.5">
+      <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">03 · Proof in Production</span>
+      <h2 id="explorer-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+        Inspect Where Each Technology Was Applied
+      </h2>
+    </div>
+    <a routerLink="/projects" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:text-on-surface transition-colors">
+      <span>View All 10 Case Studies</span>
+      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+
+  <div class="flex flex-wrap gap-2" role="tablist" aria-label="Select technology to inspect related projects">
+    @for (tab of tabs; track tab.key) {
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="activeTech() === tab.key"
+        (click)="selectTech(tab.key)"
+        [class]="activeTech() === tab.key
+          ? 'tech-tab px-3.5 py-1.5 rounded-full bg-secondary-container text-primary border border-primary font-label text-label-md transition-colors'
+          : 'tech-tab px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary font-label text-label-md transition-colors'">
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <div id="tech-projects-panel" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    @for (project of activeProjects(); track project.id) {
+      <article class="p-5 rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm text-primary">PROJECT {{ project.id }}</span>
+            <a
+              [routerLink]="['/projects', +project.id]"
+              class="font-label text-label-sm text-outline hover:text-primary transition-colors">
+              Open Project &rarr;
+            </a>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface">{{ project.name }}</h3>
+          <p class="font-body text-body-sm text-primary">{{ project.role }}</p>
+          <p class="font-body text-body-sm text-on-surface-variant">{{ project.detail }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
