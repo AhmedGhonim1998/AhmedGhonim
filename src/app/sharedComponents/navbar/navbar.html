@@ -3,7 +3,7 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 sm:gap-6">
     <a [attr.href]="activePage() === 'home' ? '#home' : '/#home'" class="inline-flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
       <span class="w-9 h-9 rounded bg-surface-container-high border border-outline-variant group-hover:border-primary flex items-center justify-center transition-colors duration-state-change shrink-0" aria-hidden="true">
-        <img src="images/AhmedAshraf.jpg" alt="Ahmed Ashraf">
+        <img src="images/AhmedAshraf.jpg" [attr.alt]="t('Ahmed Ashraf')">
       </span>
       <div class="flex flex-col min-w-0">
         <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface leading-none truncate">{{ t('Ahmed Ashraf') }}</span>

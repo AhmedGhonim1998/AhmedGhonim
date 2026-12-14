@@ -14,17 +14,17 @@
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
         <div class="p-6 lg:p-8 rounded-md bg-surface-container-low border border-outline-variant reveal-on-scroll flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex flex-col gap-2 max-w-2xl">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">Continuous Learning</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">{{ t('Continuous Learning') }}</span>
             <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
-              Personal Projects &amp; Technical Exploration
+              {{ t('Personal Projects & Technical Exploration') }}
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
-              A dedicated space for independent experiments, architectural prototypes, and open-source exploration on GitHub—kept distinct from enterprise production systems.
+              {{ t('A dedicated space for independent experiments, architectural prototypes, and open-source exploration on GitHub—kept distinct from enterprise production systems.') }}
             </p>
           </div>
           <a href="https://github.com/AhmedGhonim1998" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded bg-surface-container text-on-surface border border-outline-variant hover:border-primary font-body text-label-lg transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">code</span>
-            <span>Explore GitHub Repositories</span>
+            <span>{{ t('Explore GitHub Repositories') }}</span>
             <span class="material-symbols-outlined text-[16px] text-outline" aria-hidden="true">open_in_new</span>
           </a>
         </div>
@@ -48,29 +48,29 @@
             <h3 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">{{ cs.title }}</h3>
             <p data-design-text-token="body-sm" class="font-body text-body-sm text-primary">{{ cs.role }}</p>
           </div>
-          <button type="button" aria-label="Close case study" (click)="closeCase()" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors">
+          <button type="button" [attr.aria-label]="t('Close case study')" (click)="closeCase()" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
           </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Business Problem</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Business Problem') }}</span>
             <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">{{ cs.problem }}</p>
           </div>
           <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-col gap-2">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Solution</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Solution') }}</span>
             <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">{{ cs.solution }}</p>
           </div>
         </div>
 
         <div class="flex flex-col gap-2">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">Technical Contribution</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase">{{ t('Technical Contribution') }}</span>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">{{ cs.contribution }}</p>
         </div>
 
         <div class="p-4 rounded bg-surface-container border border-outline-variant flex flex-col gap-2">
-          <span data-design-text-token="label-md" class="font-label text-label-md text-success uppercase">Business Impact</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-success uppercase">{{ t('Business Impact') }}</span>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">{{ cs.impact }}</p>
         </div>
 
@@ -81,7 +81,7 @@
             }
           </div>
           <button type="button" (click)="closeCase()" class="px-5 py-2 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-label-lg transition-colors">
-            Close Overview
+            {{ t('Close Overview') }}
           </button>
         </div>
       </div>

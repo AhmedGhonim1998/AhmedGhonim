@@ -5,6 +5,7 @@ import {
   ElementRef,
   HostListener,
   ViewEncapsulation,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -16,6 +17,7 @@ import { ExperienceSection } from './experience-section/experience-section';
 import { FeaturedProjectsSection } from './featured-projects-section/featured-projects-section';
 import { SkillsSection } from './skills-section/skills-section';
 import { ContactSection } from './contact-section/contact-section';
+import { LanguageService } from '../../i18n/language.service';
 
 export interface CaseStudy {
   title: string;
@@ -48,13 +50,15 @@ export interface CaseStudy {
 export class HomePage implements AfterViewInit {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
 
-  readonly selectedCase = signal<CaseStudy | null>(null);
+  readonly selectedCaseIndex = signal<number | null>(null);
 
   readonly caseStudies: CaseStudy[] = [
     {
       title: 'GDS to Altea NDC Migration',
-      status: 'Completed contribution',
+      status: 'Completed Contribution',
       statusClass: 'bg-secondary-container text-primary border border-primary',
       role: 'My Role: Backend Integration Developer (Collaborative)',
       problem:
@@ -116,16 +120,23 @@ export class HomePage implements AfterViewInit {
     },
   ];
 
+  readonly localizedCaseStudies = computed(() => this.i18n.localizeAll(this.caseStudies));
+
+  readonly selectedCase = computed(() => {
+    const idx = this.selectedCaseIndex();
+    return idx === null ? null : (this.localizedCaseStudies()[idx] ?? null);
+  });
+
   ngAfterViewInit(): void {
     this.initScrollReveal();
   }
 
   openCase(index: number): void {
-    this.selectedCase.set(this.caseStudies[index] ?? null);
+    this.selectedCaseIndex.set(index);
   }
 
   closeCase(): void {
-    this.selectedCase.set(null);
+    this.selectedCaseIndex.set(null);
   }
 
   onModalBackdropClick(event: MouseEvent): void {
