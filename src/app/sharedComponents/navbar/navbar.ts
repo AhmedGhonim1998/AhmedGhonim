@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnInit, inject, input, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from '../../i18n/language.service';
@@ -12,6 +12,7 @@ import { LanguageService } from '../../i18n/language.service';
 export class Navbar implements OnInit {
   readonly activePage = input<'home' | 'projects' | 'skills' | 'about' | 'experience' | 'contact'>('home');
   private readonly document = inject(DOCUMENT);
+  private readonly elementRef = inject(ElementRef<HTMLElement>);
   readonly i18n = inject(LanguageService);
   readonly t = this.i18n.t;
 
@@ -28,6 +29,21 @@ export class Navbar implements OnInit {
 
   closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.mobileMenuOpen()) return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    if (!this.elementRef.nativeElement.contains(target)) {
+      this.closeMobileMenu();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    this.closeMobileMenu();
   }
 
   toggleTheme(): void {

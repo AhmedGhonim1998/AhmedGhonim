@@ -11,7 +11,7 @@
 
     <!-- 9. Personal Projects & Technical Exploration -->
     <section id="exploration" class="py-16 lg:py-20 border-b border-outline-variant">
-      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="p-6 lg:p-8 rounded-md bg-surface-container-low border border-outline-variant reveal-on-scroll flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div class="flex flex-col gap-2 max-w-2xl">
             <span data-design-text-token="label-md" class="font-label text-label-md text-outline uppercase">{{ t('Continuous Learning') }}</span>
@@ -39,7 +39,7 @@
   <!-- Interactive Case Study Modal / Drawer -->
   @if (selectedCase(); as cs) {
     <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-scrim/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title" (click)="onModalBackdropClick($event)">
-      <div class="w-full max-w-3xl max-h-[921px] overflow-y-auto rounded-lg bg-surface-container-low border border-outline-variant p-6 sm:p-8 flex flex-col gap-6" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-lg bg-surface-container-low border border-outline-variant p-5 sm:p-8 flex flex-col gap-5 sm:gap-6">
         <div class="flex items-start justify-between gap-4 border-b border-outline-variant pb-4">
           <div class="flex flex-col gap-2">
             <span class="w-fit inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label text-label-md" [class]="cs.statusClass">

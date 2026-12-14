@@ -62,23 +62,35 @@
   </div>
 
   <!-- Mobile Navigation Drawer -->
-  <div id="mobile-menu" [class.hidden]="!mobileMenuOpen()" class="md:hidden border-t border-outline-variant bg-surface-container-low px-4 sm:px-6 py-4">
-    <nav [attr.aria-label]="t('Mobile navigation')" class="flex flex-col gap-3">
-      <a [attr.href]="activePage() === 'home' ? '#home' : '/#home'" [class]="activePage() === 'home' ? 'mobile-nav-link py-2 font-body text-title-md text-on-surface hover:text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Home') }}</a>
-      <a routerLink="/about" [class]="activePage() === 'about' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('About') }}</a>
-      <a routerLink="/experience" [class]="activePage() === 'experience' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Experience') }}</a>
-      <a routerLink="/projects" [class]="activePage() === 'projects' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Projects') }}</a>
-      <a routerLink="/skills" [class]="activePage() === 'skills' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Skills') }}</a>
-      <!--<a routerLink="/contact" [class]="activePage() === 'contact' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">Contact</a>
- -->
-      <button
-        type="button"
-        (click)="i18n.toggleLanguage()"
-        class="mobile-nav-link mt-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-outline-variant text-on-surface font-body text-label-lg">
-        <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">translate</span>
-        <span>{{ i18n.isArabic() ? 'English' : 'العربية' }}</span>
-      </button>
-      <a routerLink="/contact" class="mobile-nav-link mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg" (click)="closeMobileMenu()">{{ t("Let's Talk") }}</a>
-    </nav>
+  <div
+    id="mobile-menu"
+    class="md:hidden overflow-hidden bg-surface-container-low transition-all duration-300 ease-out"
+    [class.max-h-[32rem]]="mobileMenuOpen()"
+    [class.max-h-0]="!mobileMenuOpen()"
+    [class.opacity-100]="mobileMenuOpen()"
+    [class.opacity-0]="!mobileMenuOpen()"
+    [class.-translate-y-2]="!mobileMenuOpen()"
+    [class.translate-y-0]="mobileMenuOpen()"
+    [class.pointer-events-none]="!mobileMenuOpen()"
+    [class.border-t]="mobileMenuOpen()"
+    [class.border-outline-variant]="mobileMenuOpen()"
+    [attr.aria-hidden]="!mobileMenuOpen()">
+    <div class="px-4 sm:px-6 py-4">
+      <nav [attr.aria-label]="t('Mobile navigation')" class="flex flex-col gap-3">
+        <a [attr.href]="activePage() === 'home' ? '#home' : '/#home'" [class]="activePage() === 'home' ? 'mobile-nav-link py-2 font-body text-title-md text-on-surface hover:text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Home') }}</a>
+        <a routerLink="/about" [class]="activePage() === 'about' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('About') }}</a>
+        <a routerLink="/experience" [class]="activePage() === 'experience' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Experience') }}</a>
+        <a routerLink="/projects" [class]="activePage() === 'projects' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Projects') }}</a>
+        <a routerLink="/skills" [class]="activePage() === 'skills' ? 'mobile-nav-link py-2 font-body text-title-md text-primary' : 'mobile-nav-link py-2 font-body text-title-md text-on-surface-variant hover:text-primary'" (click)="closeMobileMenu()">{{ t('Skills') }}</a>
+        <button
+          type="button"
+          (click)="i18n.toggleLanguage()"
+          class="mobile-nav-link mt-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-outline-variant text-on-surface font-body text-label-lg">
+          <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">translate</span>
+          <span>{{ i18n.isArabic() ? 'English' : 'العربية' }}</span>
+        </button>
+        <a routerLink="/contact" class="mobile-nav-link mt-2 inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg" (click)="closeMobileMenu()">{{ t("Let's Talk") }}</a>
+      </nav>
+    </div>
   </div>
 </header>

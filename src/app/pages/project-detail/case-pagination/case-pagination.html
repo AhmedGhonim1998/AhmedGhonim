@@ -2,13 +2,13 @@
 <nav [attr.aria-label]="t('Case study pagination')" class="pt-6 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
   <a
     [routerLink]="['/projects', prev().id]"
-    class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary font-body text-label-lg transition-colors">
+    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:border-primary font-body text-label-lg transition-colors w-full sm:w-auto">
     <span class="material-symbols-outlined text-[18px] rtl-flip" aria-hidden="true">arrow_back</span>
     <span>{{ t('Previous:') }} {{ prev().short }}</span>
   </a>
   <a
     [routerLink]="['/projects', next().id]"
-    class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-label-lg transition-colors">
+    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body text-label-lg transition-colors w-full sm:w-auto">
     <span>{{ t('Next:') }} {{ next().short }}</span>
     <span class="material-symbols-outlined text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
   </a>

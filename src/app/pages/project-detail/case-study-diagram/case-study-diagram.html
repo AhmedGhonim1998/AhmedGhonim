@@ -1,6 +1,6 @@
 <!-- Conceptual Visual / Architecture Diagram -->
 <section [attr.aria-label]="t('Conceptual architecture visualization')" class="p-6 lg:p-8 rounded-lg bg-surface-container-low border border-outline-variant flex flex-col gap-4">
-  <div class="flex items-center justify-between gap-4 border-b border-outline-variant pb-3">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-3">
     <div class="flex items-center gap-2">
       <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">schema</span>
       <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase">{{ t('Conceptual Architecture & Workflow') }}</span>
@@ -16,9 +16,9 @@
             <span class="font-label text-label-sm text-outline uppercase">{{ t('Before Migration') }}</span>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">Amadeus</span>
-              <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-outlined text-outline text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
               <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant">{{ t('External Intermediary') }}</span>
-              <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-outlined text-outline text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
               <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Internal Systems') }}</span>
             </div>
           </div>
@@ -26,9 +26,9 @@
             <span class="font-label text-label-sm text-primary uppercase">{{ t('After Migration') }}</span>
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">Amadeus</span>
-              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
               <span class="px-3 py-2 rounded bg-secondary-container border border-primary font-label text-label-md text-primary">{{ t('Direct REST/XML Integration') }}</span>
-              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+              <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
               <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Internal Systems') }}</span>
             </div>
           </div>
@@ -36,22 +36,22 @@
       }
       @case (2) {
         <div class="flex flex-col gap-4">
-          <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center gap-3">
+          <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center gap-2 sm:gap-3">
             <span class="font-label text-label-sm text-primary uppercase ltr:mr-2 rtl:ml-2">{{ t('Resolved Path:') }}</span>
             <span class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Employee') }}</span>
-            <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
             <span class="px-3 py-1.5 rounded bg-secondary-container border border-primary font-label text-label-md text-primary">{{ t('AirBot (Rule-Based)') }}</span>
-            <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
             <span class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Knowledge Base Search') }}</span>
-            <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined text-success text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
             <span class="px-3 py-1.5 rounded bg-success-container border border-success font-label text-label-md text-on-success-container">{{ t('Suggested Solution') }}</span>
           </div>
-          <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center gap-3">
+          <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center gap-2 sm:gap-3">
             <span class="font-label text-label-sm text-warning uppercase ltr:mr-2 rtl:ml-2">{{ t('Escalation Path:') }}</span>
             <span class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Unresolved') }}</span>
-            <span class="material-symbols-outlined text-warning text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined text-warning text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
             <span class="px-3 py-1.5 rounded bg-surface-container-low border border-warning font-label text-label-md text-warning">{{ t('Support Ticket + Device Info') }}</span>
-            <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span class="material-symbols-outlined text-outline text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
             <span class="px-3 py-1.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Admin Follow-up & Tracking') }}</span>
           </div>
         </div>
@@ -77,23 +77,23 @@
         </div>
       }
       @case (4) {
-        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-3">
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-start sm:justify-between gap-2 sm:gap-3">
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Reporting Hierarchy') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-primary font-label text-label-md text-primary">{{ t('Standardized Criteria') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Auto Scoring') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-secondary-container border border-primary font-label text-label-md text-primary">{{ t('Salary Inputs & Dashboard') }}</span>
         </div>
       }
       @case (5) {
-        <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <div class="p-5 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-start sm:justify-between gap-4">
           <div class="flex flex-col gap-1">
             <span class="font-label text-label-sm text-outline uppercase">{{ t('Original Scanned PDF') }}</span>
             <span class="font-headline text-headline-md text-on-surface tabular-nums">20.97 MB</span>
           </div>
-          <span class="material-symbols-outlined text-primary text-[28px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[28px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <div class="flex flex-col gap-1">
             <span class="font-label text-label-sm text-primary uppercase">{{ t('Optimized PDF') }}</span>
             <span class="font-headline text-headline-md text-primary tabular-nums">4.40 MB</span>
@@ -102,24 +102,24 @@
         </div>
       }
       @case (6) {
-        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-3">
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-start sm:justify-between gap-2 sm:gap-3">
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Crew Assignment') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-primary font-label text-label-md text-primary">{{ t('Cleaning Progress') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Incident Notes') }}</span>
-          <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-success text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-success-container border border-success font-label text-label-md text-on-success-container">{{ t('Verified Complete') }}</span>
         </div>
       }
       @case (7) {
-        <div class="p-4 rounded bg-surface-container-lowest border border-dashed border-outline flex flex-wrap items-center justify-between gap-3">
+        <div class="p-4 rounded bg-surface-container-lowest border border-dashed border-outline flex flex-wrap items-center justify-start sm:justify-between gap-2 sm:gap-3">
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant">{{ t('Candidate') }}</span>
-          <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-outline text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant">{{ t('Application') }}</span>
-          <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-outline text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant">{{ t('Recruitment Process') }}</span>
-          <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-outline text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface-variant">{{ t('HR Management') }}</span>
         </div>
       }
@@ -138,24 +138,24 @@
         </div>
       }
       @case (9) {
-        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-3">
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-start sm:justify-between gap-2 sm:gap-3">
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Preventive Medicine') }}</span>
           <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">qr_code_2</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-primary font-label text-label-md text-primary">{{ t('QR Handover & Audit') }}</span>
           <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">qr_code_2</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Security') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Cabin Crew') }}</span>
         </div>
       }
       @case (10) {
-        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-between gap-3">
+        <div class="p-4 rounded bg-surface-container-lowest border border-outline-variant flex flex-wrap items-center justify-start sm:justify-between gap-2 sm:gap-3">
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Technical Evaluation') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-outline-variant font-label text-label-md text-on-surface">{{ t('Risk Assessment') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-surface-container-low border border-primary font-label text-label-md text-primary">{{ t('Regulatory Considerations') }}</span>
-          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">arrow_forward</span>
+          <span class="material-symbols-outlined text-primary text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
           <span class="px-3 py-2 rounded bg-secondary-container border border-primary font-label text-label-md text-primary">{{ t('Informed Decision') }}</span>
         </div>
       }
