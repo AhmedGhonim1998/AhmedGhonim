@@ -28,6 +28,7 @@ interface NeonTube {
 })
 export class HeroSection implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly hostRef = inject(ElementRef<HTMLElement>);
   readonly i18n = inject(LanguageService);
   readonly t = this.i18n.t;
 
@@ -43,6 +44,10 @@ export class HeroSection implements AfterViewInit {
   private dpr = 1;
   private time = 0;
   private tubes: NeonTube[] = [];
+  private isVisible = true;
+  private isPageVisible = true;
+  private prefersReduced = false;
+  private resizeTimer = 0;
 
   setArchReadout(infoKey: string): void {
     this.archReadoutKey.set(infoKey);
@@ -54,34 +59,86 @@ export class HeroSection implements AfterViewInit {
       return;
     }
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.resize(canvas);
     this.seedTubes();
+    this.drawFrame(canvas, 0);
 
-    if (prefersReduced) {
-      this.drawFrame(canvas, 0);
+    if (this.prefersReduced) {
       return;
     }
 
-    const animate = () => {
+    const onResize = () => {
+      window.clearTimeout(this.resizeTimer);
+      this.resizeTimer = window.setTimeout(() => {
+        this.resize(canvas);
+        this.seedTubes();
+        this.drawFrame(canvas, this.time);
+      }, 120);
+    };
+
+    const onVisibility = () => {
+      this.isPageVisible = !document.hidden;
+      this.syncAnimation(canvas);
+    };
+
+    window.addEventListener('resize', onResize, { passive: true });
+    document.addEventListener('visibilitychange', onVisibility);
+
+    let observer: IntersectionObserver | undefined;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          this.isVisible = entries[0]?.isIntersecting ?? true;
+          this.syncAnimation(canvas);
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(this.hostRef.nativeElement);
+    } else {
+      this.startAnimation(canvas);
+    }
+
+    this.destroyRef.onDestroy(() => {
+      this.stopAnimation();
+      window.clearTimeout(this.resizeTimer);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibility);
+      observer?.disconnect();
+    });
+  }
+
+  private syncAnimation(canvas: HTMLCanvasElement): void {
+    if (this.prefersReduced) return;
+    if (this.isVisible && this.isPageVisible) this.startAnimation(canvas);
+    else this.stopAnimation();
+  }
+
+  private startAnimation(canvas: HTMLCanvasElement): void {
+    if (this.frameId) return;
+    const minFrameMs = window.innerWidth < 768 ? 1000 / 30 : 1000 / 60;
+    let last = 0;
+    const animate = (now: number) => {
+      if (!this.isVisible || !this.isPageVisible || this.prefersReduced) {
+        this.frameId = 0;
+        return;
+      }
+      if (now - last < minFrameMs) {
+        this.frameId = window.requestAnimationFrame(animate);
+        return;
+      }
+      last = now;
       this.time += 0.01;
       this.drawFrame(canvas, this.time);
       this.frameId = window.requestAnimationFrame(animate);
     };
-
     this.frameId = window.requestAnimationFrame(animate);
+  }
 
-    const onResize = () => {
-      this.resize(canvas);
-      this.seedTubes();
-      this.drawFrame(canvas, this.time);
-    };
-    window.addEventListener('resize', onResize);
-
-    this.destroyRef.onDestroy(() => {
-      window.cancelAnimationFrame(this.frameId);
-      window.removeEventListener('resize', onResize);
-    });
+  private stopAnimation(): void {
+    if (!this.frameId) return;
+    window.cancelAnimationFrame(this.frameId);
+    this.frameId = 0;
   }
 
   private resize(canvas: HTMLCanvasElement): void {
@@ -92,7 +149,8 @@ export class HeroSection implements AfterViewInit {
     const rect = parent.getBoundingClientRect();
     this.width = Math.max(320, Math.floor(rect.width));
     this.height = Math.max(420, Math.floor(rect.height));
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isSmallScreen = window.innerWidth < 768;
+    this.dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1 : 1.5);
     canvas.width = Math.floor(this.width * this.dpr);
     canvas.height = Math.floor(this.height * this.dpr);
     canvas.style.width = `${this.width}px`;
@@ -258,26 +316,26 @@ export class HeroSection implements AfterViewInit {
 
     // outer glow
     ctx.shadowColor = tube.color;
-    ctx.shadowBlur = 28;
-    ctx.strokeStyle = this.withAlpha(tube.color, 0.18 * pulse * flicker);
-    ctx.lineWidth = tube.width + 8;
+    ctx.shadowBlur = 14;
+    ctx.strokeStyle = this.withAlpha(tube.color, 0.16 * pulse * flicker);
+    ctx.lineWidth = tube.width + 7;
     this.strokePath(ctx, points);
 
     // mid glow
-    ctx.shadowBlur = 14;
-    ctx.strokeStyle = this.withAlpha(tube.color, 0.35 * pulse * flicker);
+    ctx.shadowBlur = 7;
+    ctx.strokeStyle = this.withAlpha(tube.color, 0.32 * pulse * flicker);
     ctx.lineWidth = tube.width + 3;
     this.strokePath(ctx, points);
 
     // core tube
-    ctx.shadowBlur = 8;
+    ctx.shadowBlur = 4;
     ctx.strokeStyle = this.withAlpha(tube.color, 0.85 * pulse);
     ctx.lineWidth = tube.width;
     this.strokePath(ctx, points);
 
     // hot center
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = this.withAlpha('#FFFFFF', 0.35 * pulse);
+    ctx.strokeStyle = this.withAlpha('#FFFFFF', 0.32 * pulse);
     ctx.lineWidth = Math.max(1, tube.width * 0.35);
     this.strokePath(ctx, points);
 
